@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balonmano · Ejercicios y entrenamientos</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2333;--mut:#667089;--bd:#dfe3ee;--ac:#e8590c;--ac2:#fff1e8;--ok:#2b8a3e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141824;--card:#1e2433;--tx:#eef1f8;--mut:#9aa5bf;--bd:#2f374b;--ac:#ff8a4c;--ac2:#35241b;--ok:#69db7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141824;--card:#1e2433;--tx:#eef1f8;--mut:#9aa5bf;--bd:#2f374b;--ac:#ff8a4c;--ac2:#35241b;--ok:#69db7c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+h1{font-size:1.4rem;margin:6px 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab,.chip,button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer}
+.tab.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.sm{padding:4px 10px;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ex img{width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.ex h3{margin:0 0 4px;font-size:1.05rem}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac);margin:0 4px 4px 0;font-weight:600}
+.mut{color:var(--mut);font-size:.88rem}
+.ex p{margin:6px 0;white-space:pre-wrap}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+label{display:block;font-size:.85rem;color:var(--mut);margin:8px 0 3px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dh{text-align:center;font-size:.8rem;color:var(--mut);padding:4px 0}
+.day{min-height:62px;border:1px solid var(--bd);border-radius:8px;background:var(--card);padding:4px 6px;cursor:pointer;font-size:.85rem;text-align:left;color:var(--tx)}
+.day.out{opacity:.35}
+.day.today{border-color:var(--ac);border-width:2px}
+.day.sel{background:var(--ac2)}
+.day b{display:block}
+.day .m{color:var(--ok);font-size:.72rem;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.nav h2{margin:0;font-size:1.1rem;text-transform:capitalize}
+.it{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.hide{display:none}.lv0{background:#d3f9d8;color:#2b8a3e}.lv1{background:#fff3bf;color:#a65f00}.lv2{background:#ffe3e3;color:#c92a2a}a.lk{color:var(--ac);font-size:.85rem;margin-right:10px}
+#bd{width:100%;max-width:520px;display:block;touch-action:none;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+#bd .court{fill:var(--ac2);stroke:var(--mut);stroke-width:2}#bd .ln{fill:none;stroke:var(--mut);stroke-width:2}.pc{cursor:grab}#bd .court{fill:#2b9be0;stroke:#fff}#bd .ln{stroke:#fff}
+#tm{position:fixed;inset:0;background:var(--bg);z-index:50;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 14px;overflow:auto}#tm .big{font-size:3.2rem;font-weight:700;text-align:center;margin:10px 0}.pr{display:none}
+@media print{.tabs,#v1,#v3,#v4,#v5,#v2>.card:first-child,#dayBox .row,#dayBox label,#dayBox select,#dayBox input,#dayBox button,#msg,.npr{display:none!important}.pr{display:block!important}body{background:#fff;color:#000}}.tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.scroll{overflow-x:auto}
+@media (max-width:560px){.f2{grid-template-columns:1fr}.day{min-height:52px;padding:3px}.wrap{padding:10px}}
+:root{--bg:#f2f4fa;--card:#fff;--tx:#17203b;--mut:#6a7390;--bd:#e3e7f3;--ac:#ff6b1a;--ac2:#fff0e6;--pri:#17306b;--sh:0 1px 2px rgba(23,32,59,.06),0 10px 28px rgba(23,32,59,.07)}
+:root[data-theme="light"]{--bg:#f2f4fa;--card:#fff;--tx:#17203b;--mut:#6a7390;--bd:#e3e7f3;--ac:#ff6b1a;--ac2:#fff0e6;--pri:#17306b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#171f35;--tx:#eef1fb;--mut:#9aa6c6;--bd:#27314d;--ac:#ff8a4c;--ac2:#33241d;--pri:#2a4fa8;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#171f35;--tx:#eef1fb;--mut:#9aa6c6;--bd:#27314d;--ac:#ff8a4c;--ac2:#33241d;--pri:#2a4fa8;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}
+body{padding-bottom:96px}h1,.tabs{display:none!important}
+header.hd{background:linear-gradient(135deg,var(--pri),#2b5fd9);color:#fff;border-radius:0 0 22px 22px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 14px;margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 14px;display:flex;align-items:center;gap:10px}
+header.hd .lg{font-size:1.7rem}header.hd b{font-size:1.15rem}header.hd small{display:block;opacity:.8;font-size:.76rem}
+header.hd button{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:38px;height:38px;padding:0}
+.card{border:0;box-shadow:var(--sh);border-radius:18px}button,.chip{border-radius:12px}.chip{border-radius:99px;padding:6px 14px;white-space:nowrap}
+#ages{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#ages::-webkit-scrollbar{display:none}
+details.mf{margin-bottom:10px}details.mf summary{cursor:pointer;color:var(--ac);font-weight:600;padding:4px 0}
+details.mf #lvls,details.mf #cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ex{border-left:5px solid transparent}.lv0b{border-left-color:#2b8a3e}.lv1b{border-left-color:#f08c00}.lv2b{border-left-color:#e03131}
+.nb{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);box-shadow:0 -6px 24px rgba(23,32,59,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0}
+.nb button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;color:var(--mut);font-size:.68rem;border-radius:12px}.nb button i{font-style:normal;font-size:1.35rem}.nb button.on{color:var(--ac);font-weight:700;background:var(--ac2)}
+@media (min-width:900px){.nb{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:12px;border-radius:20px}}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;color:var(--mut)}.seg button.on{background:var(--card);color:var(--tx);box-shadow:var(--sh);font-weight:700}
+.pr2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.pr2 .pn{display:flex;flex-direction:column}.st{display:flex;gap:4px}.st button{padding:8px 10px;font-size:1rem}
+.st button.on{color:#fff}.st button.s_p{background:#2b8a3e;border-color:#2b8a3e}.st button.s_t{background:#f08c00;border-color:#f08c00}.st button.s_j{background:#1c7ed6;border-color:#1c7ed6}.st button.s_a{background:#e03131;border-color:#e03131}
+.kpi{display:flex;gap:12px;font-weight:700;margin:8px 0;flex-wrap:wrap}.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--ok)}.empty{text-align:center;color:var(--mut)}
+#msg:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:var(--pri);color:#fff;padding:10px 14px;border-radius:12px;z-index:40;text-align:center}
+@media print{#v6,.nb,header.hd{display:none!important}}
+#dt,#ac{position:fixed;inset:0;background:var(--bg);z-index:45;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 90px}
+.bdv{width:100%;max-width:520px;display:block;margin:8px auto;border-radius:12px;touch-action:none}.bdv .court{fill:#2b9be0;stroke:#fff;stroke-width:2}.bdv .ln{fill:none;stroke:#fff;stroke-width:2}
+header.hd #lng{margin-left:auto;width:auto;border-radius:12px;padding:0 12px;font-weight:700}header.hd #thm{margin-left:0}header.hd #acBtn{margin-left:auto}header.hd #lng{margin-left:0}
+.tb button{padding:7px 11px;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><span class="lg">🤾</span><div><b>Handball Coach</b><small>Ejercicios · Entrenamientos · Equipos</small><small id="sy"></small></div><button id="acBtn" aria-label="Cuenta">👤</button><button id="lng">EUS</button><button id="thm" aria-label="Cambiar tema">🌓</button></header>
+<div class="tabs">
+<button class="tab on" id="t1">Ejercicios</button>
+<button class="tab" id="t2">Calendario</button>
+<button class="tab" id="t3">🤖 Entrenador IA</button>
+<button class="tab" id="t4">📋 Pizarra</button>
+<button class="tab" id="t5">🥅 Portería</button>
+</div>
+
+<section id="v1">
+<div class="row" id="ages"></div>
+<div class="row" id="lvls"></div>
+<div class="row"><input id="fQ" placeholder="🔍 Buscar por nombre, material o descripción…" style="flex:1;min-width:200px"><select id="fMax" style="width:auto"><option value="0">Cualquier duración</option><option value="8">Hasta 8 min</option><option value="10">Hasta 10 min</option><option value="12">Hasta 12 min</option><option value="15">Hasta 15 min</option></select><button id="fFav">☆ Solo favoritos</button><button id="fClr">Limpiar filtros</button></div>
+<div class="row" id="cats"></div>
+<div class="row"><button class="pri" id="addBtn">+ Subir ejercicio</button><button id="expBtn">💾 Copia de seguridad</button><span class="mut" id="count"></span></div>
+<div class="card hide" id="bkBox" style="margin-bottom:12px"><p class="mut" style="margin-top:0">Copia de seguridad: pulsa Generar, copia el texto y guárdalo (notas, correo…). Para restaurar, pégalo aquí o carga el archivo y pulsa Restaurar.</p><textarea id="bkT" rows="5"></textarea><div class="row" style="margin-top:8px"><button id="bkGen">Generar copia</button><button id="bkCopy">Copiar</button><button class="pri" id="bkRes">Restaurar desde el texto</button></div><input type="file" id="bkF" accept=".json,.txt"></div>
+<div class="card hide" id="formBox" style="margin-bottom:12px">
+<label>Título</label><input id="fT" placeholder="Ej. Pase en tríos en movimiento">
+<div class="f2"><div><label>Categoría</label><select id="fC"></select></div>
+<div><label>Edad</label><select id="fA"><option>Benjamín</option><option>Alevín</option><option value="Ambas">Benjamín y alevín</option></select></div></div>
+<div class="f2"><div><label>Duración (min)</label><input id="fD" type="number" min="1" value="10"></div>
+<div><label>Jugadores</label><input id="fJ" placeholder="Ej. 8-12"></div></div><label>Dificultad</label><select id="fN"><option>Fácil</option><option>Medio</option><option>Difícil</option></select>
+<label>Material</label><input id="fM" placeholder="Balones, conos, aros…">
+<label>Descripción / variantes</label><textarea id="fX" rows="4"></textarea>
+<label>Enlace de vídeo (opcional)</label><input id="fV" placeholder="https://…">
+<label>Imagen o esquema (opcional)</label><input id="fI" type="file" accept="image/*">
+<div class="row" style="margin-top:10px"><button class="pri" id="saveEx">Guardar ejercicio</button><button id="cancelEx">Cancelar</button></div>
+</div>
+<div class="card hide" id="euB" style="margin-bottom:12px"><span class="mut" id="euM"></span> <button class="pri" id="euGo">Ariketak euskarara itzuli (AA)</button></div>
+<div class="grid" id="list"></div>
+<p class="mut">Fuentes consultadas: <a class="lk" target="_blank" rel="noopener" href="https://www.madrid.es/UnidadesDescentralizadas/Deportes/Colecciones/GuiaDeportesColectivos/Balonmano%20sesiones/S3BalonmanoInfantil.pdf">Ayto. de Madrid (sesiones infantiles)</a><a class="lk" target="_blank" rel="noopener" href="https://efdeportes.com/efd159/ejercicios-recreativos-aplicados-al-mini-balonmano.htm">EF Deportes (mini balonmano)</a><a class="lk" target="_blank" rel="noopener" href="https://efdeportes.com/efd193/ejercicios-para-las-tecnicas-basicas-del-balonmano.htm">EF Deportes (técnicas básicas)</a><a class="lk" target="_blank" rel="noopener" href="https://www.ihf.info/sites/default/files/2022-06/IHF%20Youngsters_es_final.pdf">IHF Youngsters</a><a class="lk" target="_blank" rel="noopener" href="https://www.madrid.es/UnidadesDescentralizadas/Deportes/Colecciones/GuiaDeportesColectivos/Balonmanosesiones/S4Balonmanoinfantil.pdf">Ayto. de Madrid (sesión 4)</a><a class="lk" target="_blank" rel="noopener" href="https://rmm.cl/sites/default/files/usuarios/omoya/doc/200707200035580.ejercicios%20de%20balonmano%202004.pdf">Ejercicios Balonmano 2004</a></p>
+</section>
+
+<section id="v2" class="hide">
+<div class="card" style="margin-bottom:12px">
+<div class="nav"><button id="prev">←</button><h2 id="mon"></h2><button id="next">→</button></div>
+<div class="scroll"><div class="cal" id="cal"></div></div>
+</div>
+<div class="card hide" id="dayBox">
+<h2 id="dayT" style="margin:0 0 8px;font-size:1.1rem;text-transform:capitalize"></h2>
+<div class="f2"><div><label>Grupo</label><select id="dTeam"><option>Benjamín</option><option>Alevín</option></select></div>
+<div><label>Añadir ejercicio</label><select id="dSel"></select></div></div>
+<div class="row" style="margin-top:8px"><button class="pri" id="dAdd">Añadir a la sesión</button></div>
+<div id="dList"></div>
+<div class="mut" id="dTot" style="margin:8px 0"></div>
+<div id="dMat" class="mut" style="margin-bottom:8px"></div>
+<div class="row npr"><button class="pri" id="trB">▶ Modo entrenamiento</button></div>
+<div class="f2 npr"><div><label>Copiar esta sesión al día</label><input id="cpD" type="date"></div><div><label>Repetir cada semana</label><select id="cpW"><option value="0">No repetir</option><option value="1">1 semana más</option><option value="2">2 semanas más</option><option value="4">4 semanas más</option><option value="8">8 semanas más</option></select></div></div>
+<div class="row npr"><button id="cpB">Copiar sesión</button></div>
+<div class="f2 npr"><div><label>Guardar como plantilla</label><input id="tpN" placeholder="Nombre"></div><div><label>Aplicar plantilla</label><select id="tpL"></select></div></div>
+<div class="row npr"><button id="tpS">Guardar plantilla</button><button id="tpA">Aplicar al día</button></div>
+<p class="mut npr">Para imprimir la sesión: en el menú de la página, Exportar → PDF (solo saldrá este día).</p>
+<label>Notas del entrenamiento</label><textarea id="dNote" rows="3" placeholder="Objetivo de la sesión, pista, recordatorios…"></textarea>
+</div>
+</section>
+<section id="v6" class="hide"><div class="card" style="margin-bottom:12px"><div class="row"><select id="eqSel" style="flex:1;min-width:150px"></select><button id="eqNew">+ Equipo</button><button class="sm" id="eqDel">Eliminar equipo</button></div><div class="row hide" id="eqForm"><input id="eqName" placeholder="Nombre del equipo (ej. Alevín A)" style="flex:1"><button class="pri" id="eqOk">Crear</button></div><div class="seg" id="eqSeg" style="margin:0"><button data-v="att" class="on">Asistencia</button><button data-v="pl">Jugadores</button><button data-v="st">Estadísticas</button></div></div><div id="eqBody"></div></section>
+<section id="v5" class="hide"><div class="card">
+<div class="row"><select id="gkEx" style="flex:1;min-width:200px"></select></div>
+<svg id="gk" viewBox="0 0 400 420" style="width:100%;max-width:520px;display:block;border-radius:12px;border:1px solid var(--bd);background:#2b9be0"></svg>
+<div class="tb" style="margin-top:8px;align-items:center"><button class="pri" id="gkPlay">▶ Reproducir</button><button id="gkUndo">Quitar último tiro</button><button id="gkClr">Vaciar</button><button id="gkSave">Guardar en el ejercicio</button></div>
+<p class="mut" id="gkSc" style="margin:0 0 6px"></p>
+<p class="mut" style="margin:0 0 6px">Toca una zona de la portería para añadir un tiro. Toca un tiro de la lista para cambiarlo entre parada y gol.</p>
+<div id="gkList" class="tb"></div></div></section>
+<section id="v4" class="hide"><div class="card">
+<div class="row"><select id="bdEx" style="flex:1;min-width:200px"></select><button class="chip" id="bdFull">Media pista</button></div>
+<div class="tb"><button class="chip on" id="mMove">✋ Mover</button><button class="chip" id="mRun">➜ Flecha de carrera</button><button class="chip" id="mPass">⇢ Flecha de pase</button></div>
+<div class="tb"><button id="pA">+ Atacante</button><button id="pD">+ Defensor</button><button id="pP">+ Portero</button><button id="pB">+ Balón</button><button id="pC">+ Cono</button></div>
+<div class="tb"><button id="rSel">Quitar seleccionado</button><button id="rArr">Quitar última flecha</button><button id="rAll">Limpiar todo</button></div>
+<svg id="bd" viewBox="0 0 400 440"></svg>
+<div class="tb" style="margin-top:8px;align-items:center"><button id="kPlay" class="pri">▶ Reproducir</button><button id="kPrev">◀</button><span id="kLbl" class="mut">Paso 1/1</span><button id="kNext">▶|</button><button id="kAdd">+ Añadir paso</button><button id="kDel">Borrar paso</button><select id="kSpd" style="width:auto"><option value="1600">Lento</option><option value="1000" selected>Normal</option><option value="600">Rápido</option></select></div>
+<p class="mut" style="margin:0 0 6px">Para animar: coloca las fichas, pulsa “+ Añadir paso” y muévelas a su nueva posición. Repite y dale a Reproducir.</p>
+<label>Explicación del ejercicio</label><textarea id="bdTxt" rows="4"></textarea>
+<div class="row" style="margin-top:8px"><button class="pri" id="bdSave">Guardar en el ejercicio</button><button id="bdAI">✨ Dibujar con IA</button><button id="bdDel">Borrar pizarra guardada</button></div>
+<p class="mut" id="bdMsg">Arrastra las fichas para moverlas. Con las flechas de carrera o de pase, arrastra sobre la pista para dibujarlas.</p></div></section>
+<section id="v3" class="hide"><div class="card">
+<p class="mut" style="margin-top:0">Cuéntale a la IA qué necesitas y te propondrá un entrenamiento completo con tu biblioteca de ejercicios (y algún ejercicio nuevo si hace falta).</p>
+<div class="f2"><div><label>Grupo</label><select id="aTeam"><option>Benjamín</option><option>Alevín</option></select></div>
+<div><label>Duración total (min)</label><select id="aDur"><option>45</option><option selected>60</option><option>75</option><option>90</option></select></div></div>
+<div class="f2"><div><label>Objetivo</label><select id="aObj"><option>Pase y recepción</option><option>Lanzamiento</option><option>Defensa</option><option>Portería</option><option>Ataque</option><option>Juego global</option></select></div>
+<div><label>Dificultad</label><select id="aLv"><option>Fácil</option><option selected>Medio</option><option>Difícil</option><option>Progresiva (de fácil a difícil)</option></select></div></div>
+<div class="f2"><div><label>Nº de jugadores</label><input id="aN" type="number" min="2" value="12"></div>
+<div><label>Material disponible</label><input id="aMat" placeholder="Balones, conos, aros, petos…"></div></div>
+<label>Algo más (opcional)</label><input id="aX" placeholder="Ej. hoy solo tenemos media pista">
+<div class="row" style="margin-top:10px"><button class="pri" id="aGo">Recomendar entrenamiento</button></div></div>
+<div id="aOut" style="margin-top:12px"></div></section>
+<nav class="nb"><button data-s="1" class="on"><i>📚</i><span>Ejercicios</span></button><button data-s="2"><i>📅</i><span>Calendario</span></button><button data-s="6"><i>👥</i><span>Equipos</span></button><button data-s="4"><i>🎞</i><span>Pizarra</span></button><button data-s="3"><i>✨</i><span>IA</span></button></nav>
+<div id="ac" class="hide"><button id="acX" style="margin-bottom:10px">← Volver</button><div id="acB"></div></div>
+<div id="dt" class="hide"><button id="dtX" style="margin-bottom:10px">← Volver</button><div id="dtB"></div></div>
+<div id="tm" class="hide"><div id="tmBody"></div><div class="tb" style="margin-top:12px"><button id="tmPrev">◀ Anterior</button><button class="pri" id="tmPlay">▶ Empezar</button><button id="tmNext">Siguiente ▶</button><button id="tmSim">🎞 Simulación</button><button id="tmClose">Cerrar</button></div></div>
+<p class="mut" id="msg"></p>
+</div>
+
+<script>
+var CATS=["Calentamiento","Pase y recepción","Lanzamiento","Portería","Defensa","Ataque","Juegos y relevos","Vuelta a la calma"];
+var SEED=[
+["Pilla-pilla con balón","Calentamiento","Ambas",10,"10-16","Un balón por jugador","Todos botan el balón por la mitad de la pista. Dos pillan sin balón; quien es pillado cambia el rol. Variante: botar con la mano izquierda."],
+["Pases en tríos en movimiento","Pase y recepción","Ambas",10,"6-12","1 balón por trío","Los tríos avanzan pasándose el balón sin parar de correr. Benjamín: pase de pecho. Alevín: añadir pase picado y cambio de ritmo."],
+["Pase y finta en parejas","Pase y recepción","Benjamín",8,"8-12","1 balón por pareja, conos","Uno pasa y se desplaza a un cono; el otro recibe, finta y devuelve. Insistir en mirar al compañero antes de pasar."],
+["Lanzamiento tras bote","Lanzamiento","Alevín",12,"8-14","Balones, portería, conos","Fila en el extremo: bote, tres pasos y lanzamiento a portería. Después añadir un cono como defensor pasivo."],
+["Lanzamiento en salto con oposición","Lanzamiento","Alevín",15,"8-12","Balones, portería","Desde 6-7 m, recibir pase del compañero, saltar y lanzar con un defensor que solo levanta los brazos."],
+["Reflejos del portero","Portería","Ambas",10,"4-8","Pelotas de tenis, balones blandos","Los jugadores lanzan desde distintas distancias a las esquinas. El portero cuenta paradas; ir aumentando la velocidad."],
+["Defensa 1 contra 1","Defensa","Alevín",12,"6-10","Balones, petos","Atacante contra defensor en una franja. El defensor trabaja posición, brazos activos y desplazamiento lateral sin cruzar los pies."],
+["Mini-balonmano 3 contra 3","Ataque","Ambas",15,"6-12","Balones, porterías pequeñas","Partidos cortos de 3 minutos en medio campo. Regla: todos deben tocar el balón antes de lanzar."],
+["Relevos con balón","Juegos y relevos","Benjamín",10,"8-16","Balones, aros, conos","Equipos en fila. Circuito de botar, esquivar conos y pasar por un aro antes de entregar el balón al siguiente."],
+["Estiramientos y respiración","Vuelta a la calma","Ambas",5,"Todo el grupo","Ninguno","Estiramientos suaves de piernas, hombros y brazo de lanzamiento. Comentar entre todos qué ha salido bien."]
+].map(function(a,i){return mk(a,"s"+i)});
+function mk(a,id){return{id:id,t:a[0],c:a[1],a:a[2],d:a[3],j:a[4],m:a[5],x:a[6],n:a[7]||"",src:a[8]||"",img:""}}
+var LVC={"Fácil":"lv0","Medio":"lv1","Difícil":"lv2"};
+var LV={s0:"Fácil",s1:"Fácil",s2:"Fácil",s3:"Medio",s4:"Difícil",s5:"Medio",s6:"Medio",s7:"Medio",s8:"Fácil",s9:"Fácil"};
+SEED.forEach(function(e){e.n=LV[e.id]});
+var MAD="https://www.madrid.es/UnidadesDescentralizadas/Deportes/Colecciones/GuiaDeportesColectivos/Balonmano%20sesiones/S3BalonmanoInfantil.pdf",EFR="https://efdeportes.com/efd159/ejercicios-recreativos-aplicados-al-mini-balonmano.htm",RMM="https://rmm.cl/sites/default/files/usuarios/omoya/doc/200707200035580.ejercicios%20de%20balonmano%202004.pdf";
+var SEED2=[
+["El ladrón","Calentamiento","Ambas",8,"8-14","Sin material","Por parejas: uno se mueve (andar, correr, saltar) y el “ladrón” intenta copiar sus movimientos. El líder debe evitar que le sigan cambiando de dirección y de ritmo.","Fácil",MAD],
+["Carrera con cambios de dirección y bote","Calentamiento","Ambas",8,"8-14","Balones, conos","Slalom entre conos botando el balón. Primero con la mano dominante, luego con la otra y por último alternando. Subir la velocidad poco a poco.","Medio"],
+["Coordinación con dos balones","Calentamiento","Alevín",8,"6-12","2 balones por jugador","Botar dos balones a la vez, andando y luego trotando. Variante: uno bota y el otro se pasa de mano en mano alrededor de la cintura.","Difícil"],
+["Pase a través del aro","Pase y recepción","Benjamín",10,"6-12","Aros, balones","Un jugador sostiene un aro; su pareja pasa el balón a través de él. Cambiar la distancia y los roles cada minuto.","Fácil"],
+["Pases en cuadrado con desplazamiento","Pase y recepción","Alevín",10,"8-12","Conos, balones","Cuatro jugadores en las esquinas de un cuadrado. Pasan y siguen su pase hacia la esquina contraria. Añadir un segundo balón cuando salga bien.","Medio"],
+["Rondo 3 contra 1","Pase y recepción","Ambas",10,"4-8","Balón, conos, petos","Tres atacantes pasan en un cuadrado de unos 6 m y un defensor intenta tocar el balón. Quien pierde el balón cambia con el defensor.","Medio"],
+["Pase a una mano con cambio de dirección","Pase y recepción","Alevín",10,"6-10","Balones","En parejas en movimiento: pase y recepción con una mano, cambiando de lado tras cada pase. Alternar mano derecha e izquierda.","Difícil"],
+["Rondo 4 contra 2 con bote","Pase y recepción","Alevín",12,"6-10","Balón, conos, petos","Cuatro atacantes mantienen el balón frente a dos defensores. Regla: un bote antes de cada pase para forzar la lectura del juego.","Difícil"],
+["Puntería a conos","Lanzamiento","Benjamín",10,"6-12","Balones, conos","Dos conos separados 3 m con un portero en medio; los demás lanzan intentando derribar un cono. Se cuentan los aciertos por equipo.","Fácil",EFR],
+["Lanzamiento sentado y de rodillas","Lanzamiento","Benjamín",8,"6-12","Balones, portería o pared","Lanzar sentado y luego de rodillas para sentir el movimiento del brazo: codo alto, rotación de tronco y suelta del balón por delante.","Fácil"],
+["Lanzamiento a dianas en portería","Lanzamiento","Ambas",12,"6-10","Balones, portería, aros o telas en las esquinas","Colgar aros o telas en las esquinas de la portería. Cada acierto en una esquina vale puntos. Subir la distancia de lanzamiento según el nivel.","Medio"],
+["Recibir, tres pasos y lanzar","Lanzamiento","Alevín",12,"8-14","Balones, portería","Por filas, recibir el pase del entrenador en carrera, dar tres pasos y lanzar. Cuidar el apoyo de la pierna contraria al brazo lanzador.","Medio"],
+["Lanzamiento tras finta en 1 contra 1","Lanzamiento","Alevín",15,"6-10","Balones, portería, petos","El atacante recibe, finta hacia un lado y lanza desde 7 m frente a un defensor. Tras cada serie, cambiar roles entre atacante, defensor y portero.","Difícil"],
+["Lanzamiento tras pase en contraataque","Lanzamiento","Alevín",15,"8-12","Balones, portería","Parejas corren por toda la pista pasándose el balón en carrera y lanzan a portería sin bote. Exigir buena recepción y lanzamiento a la primera.","Difícil"],
+["Portero: posición base y desplazamientos","Portería","Ambas",8,"4-8","Conos","Trabajar la postura base (piernas flexionadas, brazos abiertos) y los desplazamientos laterales entre dos conos. Cuidar los apoyos.","Fácil"],
+["Portero: paradas a lanzamientos bajos","Portería","Ambas",10,"4-8","Balones blandos, portería","Lanzamientos suaves al lado de las piernas y rasos al suelo. El portero practica el cierre de piernas y el desplazamiento lateral.","Medio"],
+["Portero: 1 contra 1 con salida","Portería","Alevín",12,"4-8","Balones, portería","El portero sale de la portería ante un atacante que llega con ventaja. Trabajar el ángulo, el tamaño del cuerpo y la espera del lanzamiento.","Difícil"],
+["Desplazamientos defensivos en espejo","Defensa","Ambas",8,"6-12","Conos","En parejas frente a frente: el atacante se mueve lateralmente y el defensor copia su desplazamiento sin cruzar los pies.","Fácil"],
+["Interceptación de pase en tríos","Defensa","Ambas",10,"6-9","Balón","Dos jugadores se pasan el balón a 5 m y el tercero se mueve entre ellos para interceptar. Si lo toca, cambia de rol con quien falló el pase.","Medio"],
+["Defensa 2 contra 2 en zona","Defensa","Alevín",15,"8-12","Balones, petos, porterías","Dos defensores contra dos atacantes en una franja delante de la portería. Insistir en la comunicación y en cubrir al compañero.","Difícil"],
+["Cuatro porterías","Ataque","Benjamín",12,"8-12","Balones, conos o porterías pequeñas","Dos equipos con cuatro porterías pequeñas en las esquinas. Se puede marcar en cualquiera de las dos del rival. Fomenta la visión de juego.","Fácil"],
+["2 contra 1 en superioridad","Ataque","Ambas",12,"6-12","Balones, portería","Dos atacantes contra un defensor y un portero. Buscar fijar al defensor, pasar en el momento justo y lanzar con ventaja.","Medio"],
+["3 contra 2 con transición","Ataque","Alevín",15,"10-12","Balones, porterías","Tres atacantes contra dos defensores; al terminar la jugada, los dos defensores recuperan y salen en 2 contra 1 hacia la portería contraria.","Difícil"],
+["Balón al capitán","Juegos y relevos","Benjamín",10,"8-14","Balón, aros","Dos equipos: cada uno tiene un capitán dentro de un aro. Los compañeros se pasan el balón sin botar hasta que el capitán lo recibe.","Fácil"],
+["Relevos con lanzamiento a diana","Juegos y relevos","Ambas",12,"8-16","Balones, conos, aros","Circuito de relevos: bote entre conos, pase a un compañero y lanzamiento a una diana. Gana el equipo que complete antes el circuito con aciertos.","Medio"],
+["Estiramientos por parejas","Vuelta a la calma","Ambas",6,"Todo el grupo","Sin material","Estiramientos suaves de hombro, brazo y dorsal con ayuda de la pareja; mantener cada postura unos 15 segundos sin rebotes.","Fácil",RMM],
+["Pases suaves andando y respiración","Vuelta a la calma","Ambas",5,"Todo el grupo","Balones","Andar por la pista pasándose el balón con suavidad y respirando profundo. Cerrar comentando entre todos qué ha salido bien.","Fácil"]
+].map(function(a,i){return mk(a,"n"+i)});
+var SEED3=[
+["Pilla-pilla con bote","Calentamiento","Benjamín",8,"8-14","Un balón por jugador","Todos botan el balón. Quien pilla debe botar también; quien es pillado hace una sentadilla y vuelve a jugar. Cambiar de pillador cada minuto.","Fácil"],
+["Semáforo con balón","Calentamiento","Benjamín",8,"8-16","Un balón por jugador","Verde: botar rápido. Ámbar: botar despacio. Rojo: parar y levantar el balón sobre la cabeza. El último en reaccionar hace un reto sencillo.","Fácil"],
+["Circuito de coordinación y saltos","Calentamiento","Ambas",10,"8-16","Aros, conos, vallas bajas, balones","Circuito con aros para saltar a pies juntos, conos para zigzag y vallas bajas. Terminar con bote y pase al entrenador.","Medio"],
+["Pase y seguir en filas","Pase y recepción","Benjamín",10,"8-14","Balones","Dos filas frente a frente. Se pasa el balón al compañero de enfrente y se corre a la fila contraria. Pase de pecho y luego picado.","Fácil"],
+["Pase de pecho a la pared","Pase y recepción","Benjamín",8,"6-12","Balones, pared","Cada jugador pasa contra la pared y recoge el balón. Contar cuántos pases seguidos hace en 30 segundos y tratar de mejorar.","Fácil"],
+["Pase picado en parejas","Pase y recepción","Ambas",10,"6-12","Balones","En parejas separados 4-5 m, pase picado al suelo para que el compañero lo reciba a la altura del pecho. Después hacerlo caminando y trotando.","Medio"],
+["Pase y desmarque en triángulo","Pase y recepción","Alevín",12,"6-12","Conos, balones","Tres jugadores en triángulo: quien pasa se desmarca hacia el hueco que deja el compañero. Mantener las distancias y mirar antes de pasar.","Medio"],
+["Pase en carrera 3 contra 3 sin bote","Pase y recepción","Alevín",12,"6-12","Balón, petos, conos","Tres contra tres en media pista, sin botar. Cada equipo suma un punto al completar cinco pases seguidos. Obliga a desmarcarse y a mirar.","Difícil"],
+["Lanzar a la pared con diana","Lanzamiento","Benjamín",8,"6-12","Balones blandos, pared, tiza","Dibujar dianas en la pared y lanzar desde 4-5 m. Sumar puntos según el aro acertado. Cuidar el codo alto al lanzar.","Fácil"],
+["Lanzamiento desde el extremo","Lanzamiento","Alevín",12,"6-10","Balones, portería","El extremo recibe, avanza y lanza buscando el ángulo corto o largo del portero. Alternar ambos lados y cambiar de portero.","Medio"],
+["Lanzamiento en salto a un paso","Lanzamiento","Alevín",12,"8-12","Balones, portería","Recibir en carrera, un paso y salto con lanzamiento. Fijar la caída sobre ambos pies y el brazo lanzador por encima de la oreja.","Medio"],
+["Lanzamiento tras cruce en parejas","Lanzamiento","Alevín",15,"8-12","Balones, portería","Dos jugadores se cruzan, uno recibe el pase y lanza con ventaja. Buscar tiempos de pase y de lanzamiento coordinados.","Difícil"],
+["Portero: paradas a lanzamientos altos","Portería","Ambas",10,"4-8","Balones blandos, portería","Lanzamientos suaves a la altura de los hombros y la cabeza. El portero practica brazos arriba, vista en el balón y cierre del ángulo.","Medio"],
+["Portero: reacción ante dos lanzadores","Portería","Alevín",10,"4-8","Balones, portería","Dos lanzadores disparan a la vez a esquinas distintas con pequeña diferencia de tiempo. Entrena la reacción y la recuperación de la posición base.","Difícil"],
+["Defensa del pasillo","Defensa","Benjamín",8,"6-10","Conos, balón","Un pasillo de 3 m marcado con conos. El atacante intenta cruzarlo botando y el defensor lo bloquea moviéndose lateralmente sin cruzar los pies.","Fácil"],
+["Defensa en línea de tres","Defensa","Alevín",12,"6-12","Balones, petos","Tres defensores se desplazan juntos según el balón de tres atacantes. Insistir en la distancia entre ellos y en subir al que recibe.","Medio"],
+["Anticipación y robo tras pase","Defensa","Alevín",12,"6-10","Balones, petos","Dos atacantes se pasan el balón y un defensor tiene que anticiparse al pase. Si lo roba, sale en contraataque.","Difícil"],
+["2 contra 2 con pase y lanzamiento","Ataque","Ambas",12,"6-12","Balones, porterías pequeñas","Dos atacantes contra dos defensores. Obligatorio un pase antes de lanzar. Rotar las parejas cada dos minutos.","Medio"],
+["Mini partido 4 contra 4 con comodín","Ataque","Alevín",15,"9-12","Balón, petos, porterías","Cuatro contra cuatro con un comodín que siempre juega con quien tiene el balón. Fomenta la superioridad numérica y el pase interior.","Difícil"],
+["Balón prisionero","Juegos y relevos","Benjamín",10,"10-16","Un balón blando","Dos equipos y un balón blando. Se lanza para tocar a un rival por debajo de la cintura; el tocado va a la zona de prisioneros hasta que alguien le pase un balón.","Fácil"],
+["Relevos de lanzamiento con pase","Juegos y relevos","Ambas",12,"8-16","Balones, porterías, conos","Equipos en fila. Cada jugador pasa al entrenador, recibe, lanza a portería y vuelve a su fila. Gana el equipo con más goles.","Medio"],
+["Estiramiento guiado en círculo","Vuelta a la calma","Ambas",6,"Todo el grupo","Sin material","En círculo, cada jugador propone un estiramiento por turnos. Mantener la postura 15 segundos sin dolor y respirar profundo.","Fácil"]
+].map(function(a,i){return mk(a,"m"+i)});
+var SEED4=[
+["Gusanito con balón","Calentamiento","Benjamín",8,"8-16","Un balón por fila","En filas, el primero bota hasta un cono y vuelve pasando por debajo de las piernas del resto. Gana la fila que termine antes.","Fácil"],
+["Espejo con bote","Calentamiento","Ambas",8,"8-16","Un balón por jugador","Por parejas, uno guía con botes y desplazamientos y el otro copia el movimiento como un espejo. Cambiar de rol cada minuto.","Fácil"],
+["Carrera de obstáculos con pase","Calentamiento","Ambas",10,"8-14","Conos, aros, balones","Circuito con saltos de aro, slalom de conos y pase al compañero al final. Cronometrar cada pareja y tratar de mejorar el tiempo.","Medio"],
+["Pilla-pilla de pases","Calentamiento","Alevín",8,"8-14","Un balón, petos","Quien tiene el balón no puede moverse, pero puede pasar. Los pilladores tocan a quien lo tenga. Se mantiene el movimiento del grupo.","Medio"],
+["Bote ciego","Calentamiento","Alevín",8,"8-16","Un balón por jugador","Botar sin mirar el balón mientras el entrenador da órdenes: cambiar de mano, agacharse o girar. Mejora el control del bote.","Difícil"],
+["Pase al color","Pase y recepción","Benjamín",10,"8-14","Petos de colores, balones","Cada jugador lleva un peto de color. El entrenador dice un color y todos pasan el balón a un compañero de ese color.","Fácil"],
+["Pase de rebote","Pase y recepción","Benjamín",8,"6-12","Balones","En parejas, pase con rebote en el suelo en el centro. Acercar y alejar la distancia, y alternar mano derecha e izquierda.","Fácil"],
+["Pase en círculo rotando","Pase y recepción","Ambas",8,"8-14","Un balón","En círculo, pasar al compañero de al lado y después saltando uno. Añadir un segundo balón cuando el grupo vaya fluido.","Fácil"],
+["Pase por encima de la cabeza","Pase y recepción","Ambas",10,"6-12","Balones","Pase a dos manos desde arriba, con los brazos extendidos. Insistir en la sincronía y en la altura de recepción.","Medio"],
+["Pase y finta de pase","Pase y recepción","Alevín",10,"6-12","Balones","Fingir un pase y pasar al otro lado. Entrenar el engaño con la mirada y con el cuerpo.","Medio"],
+["Pase en tríos con bote","Pase y recepción","Alevín",10,"6-12","Balones, conos","Tres jugadores avanzan: uno bota, pasa al segundo y se desmarca. Se alterna quién bota. Mantener velocidad media.","Medio"],
+["Pase con oposición pasiva","Pase y recepción","Alevín",12,"6-10","Balones, petos","Dos atacantes pasan mientras un defensor solo estorba con los brazos. Cambiar los roles tras cada pérdida de balón.","Difícil"],
+["Pase largo para contraataque","Pase y recepción","Alevín",10,"8-12","Balones, porterías","Un jugador pasa largo a un compañero que corre al campo contrario. Entrenar la anticipación y la recepción en carrera.","Difícil"],
+["Lanzar a aros colgados","Lanzamiento","Benjamín",8,"6-12","Aros, cuerdas, balones blandos","Colgar aros en la portería o en un soporte. Cada jugador lanza intentando atravesarlos desde 4-5 m.","Fácil"],
+["Lanzar tras bote a portería pequeña","Lanzamiento","Benjamín",10,"6-12","Balones, porterías pequeñas","Bote, lanzamiento y vuelta a la fila. Cuidar la postura del cuerpo y que el brazo vaya por encima del hombro.","Fácil"],
+["Tres pasos y lanzar sin oposición","Lanzamiento","Benjamín",10,"6-12","Balones, portería","Recibir, dar tres pasos y lanzar. Practicar el ritmo de los pasos y la salida del balón sin presión.","Medio"],
+["Tiro desde distintas posiciones","Lanzamiento","Ambas",12,"8-14","Balones, portería, conos","Marcar cinco posiciones con conos. Cada jugador lanza desde una y rota. Cambiar la distancia según el nivel.","Medio"],
+["Lanzamiento tras pase del portero","Lanzamiento","Alevín",12,"8-12","Balones, portería","El portero saca rápido a un compañero que corre y lanza al otro lado. Entrena el contraataque y la velocidad de reacción.","Medio"],
+["Penalti de siete metros","Lanzamiento","Alevín",10,"6-10","Balones, portería","Lanzamientos desde 7 m con un portero. Cada jugador prueba arriba, abajo y a los lados. El portero cuenta paradas.","Medio"],
+["Lanzamiento con portero y defensor","Lanzamiento","Alevín",15,"8-12","Balones, portería, petos","Atacante frente a defensor y portero. Elegir bien el momento y el lado del lanzamiento. Rotar los tres roles.","Difícil"],
+["Lanzamiento tras fijar al defensor","Lanzamiento","Alevín",15,"8-12","Balones, portería, petos","El atacante avanza, atrae al defensor y lanza con ventaja de ángulo o pasa al compañero. Mejora la toma de decisiones.","Difícil"],
+["Lanzamiento en suspensión desde 7 m","Lanzamiento","Alevín",12,"8-10","Balones, portería","Recibir, saltar y lanzar manteniendo la suspensión un instante. Cuidar el equilibrio en el aire y la caída.","Difícil"],
+["Portero: juego de la tela","Portería","Benjamín",8,"4-8","Telas o pañuelos","Los jugadores lanzan telas ligeras y el portero las atrapa con dos manos. Entrena la vista en el objeto y las manos activas.","Fácil"],
+["Portero: escalera de agilidad","Portería","Ambas",8,"4-8","Escalera o aros","Trabajo de apoyos rápidos en una escalera y salida a atrapar un balón lanzado desde el lado.","Fácil"],
+["Portero: pase de salida","Portería","Ambas",10,"4-8","Balones, portería","Tras cada parada, el portero pasa rápido a un compañero que corre. Entrena la rapidez de reacción tras la parada.","Medio"],
+["Portero: paradas con las piernas","Portería","Alevín",10,"4-8","Balones blandos, portería","Lanzamientos bajos y raso. El portero abre las piernas y cierra el ángulo, siempre con el cuerpo detrás del balón.","Medio"],
+["Portero: lanzamientos rápidos de tres","Portería","Alevín",10,"4-8","Balones, portería","Tres lanzadores tiran de forma consecutiva desde posiciones distintas. El portero se recoloca entre cada tiro.","Difícil"],
+["Portero: lanzamientos desde el extremo","Portería","Alevín",10,"4-8","Balones, portería","Lanzamientos desde el extremo con ángulo cerrado. El portero practica el posicionamiento en el palo corto y el cierre.","Difícil"],
+["Quita el balón","Defensa","Benjamín",8,"8-14","Un balón por jugador","Todos botan en un espacio reducido e intentan tocar el balón de otro sin perder el propio. Quien lo pierde sale un rato.","Medio"],
+["Marcaje al jugador sin balón","Defensa","Benjamín",8,"6-12","Petos, balón","Cada defensor se pega a su atacante sin balón y trata de impedir que reciba. Cambiar los emparejamientos cada minuto.","Fácil"],
+["Cierre del pasillo","Defensa","Ambas",10,"6-12","Conos","El defensor cierra con desplazamientos laterales un pasillo de 3 m ante un atacante que bota. Primero lento y luego a ritmo de juego.","Medio"],
+["Defensa en tres con comunicación","Defensa","Alevín",12,"6-12","Balones, petos","Tres defensores contra tres atacantes. Obligatorio hablarse y subir al jugador con balón. Se premia la mejor comunicación.","Medio"],
+["Defensa 1 contra 2","Defensa","Alevín",12,"6-9","Balones, petos, portería","Un defensor frente a dos atacantes: retrasar el avance y obligar a un pase difícil. Se puntúa por retrasar y por interceptar.","Difícil"],
+["Defensa zonal 3-2 básica","Defensa","Alevín",15,"10-12","Balones, petos, portería","Dos líneas de defensa, tres delante y dos detrás. Mover la línea según el balón y cubrir los huecos.","Difícil"],
+["Ataque 3 contra 1","Ataque","Ambas",10,"6-12","Balón, portería","Tres atacantes contra un defensor y un portero. Buscar fijar, pasar al libre y lanzar. Se rotan los roles.","Medio"],
+["Contraataque 2 contra 1","Ataque","Ambas",12,"6-12","Balones, portería","Tras la parada, el portero lanza a dos compañeros que atacan contra un defensor. Entrenar la salida rápida y la finalización.","Medio"],
+["Ataque 3 contra 3 con pase obligado","Ataque","Alevín",12,"6-12","Balón, petos, portería","Tres contra tres en media pista. Obligatorio dar dos pases antes de lanzar. Se premia el juego colectivo.","Medio"],
+["Ataque con pivote básico","Ataque","Alevín",15,"8-12","Balones, portería, petos","Un jugador cerca de la defensa sirve de pivote para recibir y soltar. Se trabaja la ayuda y el desmarque.","Difícil"],
+["Ataque con cruces","Ataque","Alevín",15,"8-12","Balones, portería, petos","Dos atacantes se cruzan para generar confusión en la defensa y el que sale libre recibe y lanza.","Difícil"],
+["Superioridad 4 contra 3","Ataque","Alevín",15,"8-12","Balones, petos, portería","Cuatro atacantes contra tres defensores. Buscar el hueco con pases rápidos hasta encontrar al jugador libre.","Difícil"],
+["Los diez pases","Juegos y relevos","Ambas",10,"8-14","Balón, petos","Dos equipos: puntúa quien haga diez pases seguidos sin que el rival toque el balón. Sin botes ni pasos.","Fácil"],
+["Las cuatro esquinas","Juegos y relevos","Benjamín",8,"8-16","Conos, balones","Cuatro conos en esquinas y un jugador central que elige una; todos corren con el balón al cono elegido.","Fácil"],
+["Pelota quemada","Juegos y relevos","Benjamín",10,"10-16","Un balón blando","Un jugador lanza el balón al aire; quien lo coge intenta tocar a otro. Se premia el juego limpio.","Fácil"],
+["Relevos por parejas con pase","Juegos y relevos","Ambas",10,"8-16","Balones, conos","Parejas que avanzan pasándose el balón hasta un cono y regresan. La siguiente pareja sale al recibir el balón.","Medio"],
+["Partido 5 contra 5 con goleadores","Juegos y relevos","Alevín",15,"10-12","Balones, petos, porterías","Partido con una norma: todos deben tocar el balón antes de lanzar. Cambiar de equipo cada seis minutos.","Medio"],
+["Respiración y estiramiento del brazo lanzador","Vuelta a la calma","Ambas",5,"Todo el grupo","Sin material","Respiraciones profundas y estiramiento suave del hombro y el brazo lanzador sin rebotes. Terminar con una nota positiva.","Fácil"],
+["Juego de memoria con balón","Vuelta a la calma","Benjamín",6,"Todo el grupo","Un balón","En círculo, cada jugador pasa el balón diciendo el nombre de otro compañero. Calma al grupo y mejora la concentración.","Fácil"],
+["Charla del equipo y estiramientos","Vuelta a la calma","Ambas",6,"Todo el grupo","Sin material","Estiramientos suaves de piernas y espalda mientras cada jugador cuenta algo bueno de la sesión.","Fácil"]
+].map(function(a,i){return mk(a,"p"+i)});
+var EFT="https://efdeportes.com/efd193/ejercicios-para-las-tecnicas-basicas-del-balonmano.htm",MD4="https://www.madrid.es/UnidadesDescentralizadas/Deportes/Colecciones/GuiaDeportesColectivos/Balonmanosesiones/S4Balonmanoinfantil.pdf";
+var SEED5=[
+["Pasa y corre","Pase y recepción","Ambas",10,"8-16","Balones","Dos filas frente a frente a unos 3 m. Se pasa al de enfrente, se recibe en movimiento y se corre al final de la fila. Variantes: pasar con la mano contraria y cambiar de fila.","Fácil",EFT],
+["Pase al silbato","Pase y recepción","Ambas",10,"6-14","Balones","En parejas: al sonar el silbato uno pasa y hace un ejercicio de fuerza (flexiones o planchas); el otro recibe y bota en el sitio alternando manos, por debajo de la cintura.","Medio",EFT],
+["Letra y número","Calentamiento","Ambas",10,"6-14","Balones, tiza","Dibujar en el suelo una letra y un número. Uno los traza botando mientras su pareja hace abdominales; al terminar pasa el balón y se cambian los roles.","Medio",EFT],
+["Sal a la señal","Defensa","Ambas",8,"6-12","Balones","Un jugador se desplaza lateralmente en posición defensiva de espaldas a su pareja, que está a 5 m con el balón. Al silbato gira y atrapa el pase. Alternar los roles.","Medio",EFT],
+["Tuya y mía","Pase y recepción","Ambas",10,"6-12","Balones","Tríos en triángulo (de 1 a 5 m). Pase por encima de la cabeza al compañero que no es el pasador y flexión de tronco hacia delante entre pases. Ampliar la distancia poco a poco.","Medio",EFT],
+["Los aros saltarines","Pase y recepción","Ambas",10,"8-16","Balones, aros","Dos filas. Se bota hacia unos aros separados 1 m, se salta dentro de ellos y se hace un pase preciso al siguiente de la fila.","Medio",EFT],
+["Bote, salto y tiro","Lanzamiento","Alevín",12,"8-12","Balones, porterías, bancos suecos o vallas bajas","Bote hasta unos obstáculos bajos, saltarlos con el brazo de tiro levantado y lanzar en suspensión. Volver a la fila.","Difícil",EFT],
+["Bote y salta según el número","Lanzamiento","Alevín",12,"9-12","Balones, tiza, aros, porterías","Se dibujan 1, 2 o 3 aros por fila. Se bota hacia ellos, se salta dentro tantas veces como aros haya y se lanza en suspensión. Cada jugador se recoloca de defensor al terminar.","Difícil",EFT],
+["Tirar al cajón","Ataque","Ambas",12,"12-20","Balón, cajón o cono grande","Dos equipos en círculos concéntricos con un cajón en el centro. El equipo exterior pasa y se mueve para golpear el cajón con el balón; el otro intenta evitarlo. Máximo tres pasos con balón.","Medio",EFT],
+["Corre y tira","Lanzamiento","Ambas",10,"8-16","Balones, porterías","Los jugadores corren en fila por el perímetro de la pista y lanzan a portería cada vez que pasan cerca del área. Mantener la distancia entre ellos y alternar ritmos.","Medio",EFT],
+["Lanzando con acierto","Lanzamiento","Benjamín",10,"8-14","Balones, aros o círculos dibujados","Los jugadores lanzan a círculos o aros marcados en la zona de portería y el equipo rival dice dónde ha caído cada balón. Dos lanzamientos por jugador.","Fácil",EFR],
+["Lanzar a números en la pared","Lanzamiento","Ambas",10,"8-14","Balones, pared, tiza","Desde unos 7 m se lanza a números dibujados en la pared. Valen más los de las esquinas. Gana el equipo con más puntos.","Medio",EFR],
+["Atrápala y protégela","Pase y recepción","Ambas",8,"8-14","Balones","Un jugador lanza el balón hacia delante; su pareja corre a recibirlo tras un bote. Si lo coge después de dos botes no cuenta.","Medio",EFR],
+["El mundo al revés","Calentamiento","Ambas",7,"8-16","Sin material","A la señal, desplazarse de 2 a 5 pasos al lado contrario de lo que dice el entrenador: “delante” y voy atrás, “izquierda” y voy a la derecha. Variante: hacerlo botando.","Fácil",MD4],
+["A la pata coja","Calentamiento","Benjamín",5,"8-16","Sin material","Desplazarse a la pata coja por una línea, hacia delante y atrás, con el pie hábil y con el no hábil.","Fácil",MD4],
+["Zigzag, bote y lanzamiento a la pared","Lanzamiento","Ambas",8,"8-14","Balones, conos, pared","Circuito en zigzag botando; al final, tres pasos y lanzamiento sobre una pierna contra la pared. Cambiar pie de apoyo, brazo y blanco.","Medio",MD4],
+["Rombo de conos","Calentamiento","Ambas",7,"8-14","Balones, 4 conos","Cuatro conos en forma de rombo. Botar entre ellos con desplazamientos laterales y hacia atrás, y al llegar a un cono botar sobre él. Mejora la velocidad de reacción.","Medio",MD4],
+["Dos balones: bote y lanzar-coger","Calentamiento","Alevín",4,"8-14","2 balones por jugador","Desplazarse botando un balón mientras se lanza y se coge el otro sin que caiga. Cambiar de mano y orientar el control del balón.","Difícil",MD4],
+["Rodear el balón","Calentamiento","Ambas",4,"8-16","Un balón por jugador","Pasar el balón muy rápido alrededor de la cintura, la cabeza, las rodillas, los tobillos y entre las piernas. Hacerlo en los dos sentidos.","Fácil",MD4],
+["Bote veloz con fintas y lanzamiento","Lanzamiento","Alevín",6,"8-14","Balones, pared, portería","Bote a velocidad simulando adversarios: fintas y lanzamiento en suspensión o con ciclo de pasos. Variar la pierna de apoyo y el blanco.","Difícil",MD4],
+["Tierra, mar y aire","Defensa","Ambas",7,"8-16","Un balón","A la señal, reaccionar y volver a posición defensiva. Aire: saltar con los brazos arriba. Mar: agacharse como para interceptar. Tierra: tocar un balón en el suelo.","Fácil",MD4],
+["Persecución de conos","Calentamiento","Benjamín",8,"8-14","Conos, balones","Cada jugador bota alrededor de un cono mientras otro lo persigue sin balón. Se cambian los roles al tocarlo.","Fácil"],
+["Pase y lanzamiento en tríos","Lanzamiento","Ambas",12,"6-12","Balones, portería","Tríos en carrera: dos se pasan el balón y el tercero espera en el área para recibir y lanzar. Rotar posiciones tras cada lanzamiento.","Medio"],
+["Pared con el compañero","Ataque","Alevín",10,"6-10","Balones, petos","Un atacante pasa a su compañero y se desmarca para recibir de vuelta delante del defensor. Trabaja el 1-2 en ataque.","Medio"],
+["Portero: parada con salto lateral","Portería","Alevín",10,"4-8","Balones blandos, portería","Lanzamientos a las esquinas altas y bajas. El portero se desplaza lateralmente y salta para cerrar el ángulo. Cuidar la caída.","Medio"],
+["Defensa de cuatro esquinas","Defensa","Ambas",10,"8-12","Conos, petos","Cuatro defensores en las esquinas de un cuadrado cierran los pasos al atacante central. Cambian de rol cada dos minutos.","Medio"],
+["Contraataque 3 contra 2 con portero","Ataque","Alevín",15,"8-12","Balones, portería, petos","Tras la parada del portero, tres atacantes salen contra dos defensores. Entrenar la salida rápida y la finalización con ventaja.","Difícil"],
+["Relevos de portería","Juegos y relevos","Benjamín",10,"8-16","Balones, porterías pequeñas","Equipos en fila: se lanza a portería y se corre a ocupar el puesto de portero mientras el siguiente lanza. Todos prueban todos los roles.","Fácil"],
+["Partido sin bote","Juegos y relevos","Ambas",12,"8-12","Balón, petos, porterías","Partido reducido en el que no se puede botar: solo pases y desmarques. Obliga a mirar al compañero.","Medio"],
+["Estiramiento por bloques con respiración","Vuelta a la calma","Ambas",6,"Todo el grupo","Sin material","Estirar por bloques (piernas, espalda, brazos), respirando profundamente en cada postura durante 15 segundos.","Fácil"]
+].map(function(a,i){return mk(a,"q"+i)});
+var S=null;
+try{S=JSON.parse(localStorage.getItem("hb7"))}catch(e){}
+if(!S||!S.ex)S={ex:[],plan:{}};
+SEED.concat(SEED2,SEED3,SEED4,SEED5).forEach(function(e){if(!S.ex.some(function(x){return x.id==e.id}))S.ex.push(e)});
+S.ex.forEach(function(e){if(!e.n)e.n=LV[e.id]||"Medio"});
+function save(){try{localStorage.setItem("hb7",JSON.stringify(S));$("#msg").textContent=""}catch(e){$("#msg").textContent="No se ha podido guardar en este navegador (¿imagen demasiado grande o almacenamiento bloqueado?)."}}
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var fAge="Todas",fCat="Todas",fLv="Todas",imgData="";
+var cur=new Date();cur.setDate(1);var selDay=null;
+
+$("#t1").onclick=function(){tab(1)};$("#t2").onclick=function(){tab(2)};$("#t3").onclick=function(){tab(3)};$("#t4").onclick=function(){tab(4)};$("#t5").onclick=function(){tab(5)};
+function tab(n){[1,2,3,4,5].forEach(function(i){$("#v"+i).classList.toggle("hide",n!=i);$("#t"+i).classList.toggle("on",n==i)});if(n==2)drawCal();if(n==4){bdFill();bdDraw()}if(n==5){gkFill();gkDraw()}}
+
+function chips(el,list,val,fn){el.innerHTML="";list.forEach(function(x){var b=document.createElement("button");b.className="chip"+(x==val?" on":"");b.textContent=x;b.onclick=function(){fn(x)};el.appendChild(b)})}
+function match(e,age){return age=="Todas"||e.a=="Ambas"||e.a==age}
+function drawList(){
+chips($("#ages"),["Todas","Benjamín","Alevín"],fAge,function(x){fAge=x;drawList()});
+chips($("#lvls"),["Todas","Fácil","Medio","Difícil"],fLv,function(x){fLv=x;drawList()});
+chips($("#cats"),["Todas"].concat(CATS),fCat,function(x){fCat=x;drawList()});
+var q=$("#fQ").value.toLowerCase().trim(),mx=+$("#fMax").value;var l=S.ex.filter(function(e){return match(e,fAge)&&(fCat=="Todas"||e.c==fCat)&&(fLv=="Todas"||e.n==fLv)&&(!mx||e.d<=mx)&&(!FAV||e.fav)&&(!q||(e.t+" "+e.x+" "+e.m).toLowerCase().indexOf(q)>=0)});
+$("#count").textContent=l.length+" ejercicio"+(l.length==1?"":"s");
+$("#list").innerHTML=l.map(function(e){return '<div class="card ex '+(e.n?LVC[e.n]+'b':'')+'">'+(e.img?'<img alt="" src="'+e.img+'">':"")+
+'<h3 data-dt="'+e.id+'" style="cursor:pointer">'+esc(Tt(e).t)+'</h3>'+(e.n?'<span class="tag '+LVC[e.n]+'">'+e.n+'</span>':"")+'<span class="tag">'+esc(e.c)+'</span><span class="tag">'+(e.a=="Ambas"?"Benjamín y alevín":esc(e.a))+'</span>'+
+'<div class="mut">⏱ '+esc(e.d)+' min · 👥 '+esc(e.j||"-")+(e.m?'<br>🎯 Material: '+esc(Tt(e).m):"")+'</div><p>'+esc(Tt(e).x)+'</p>'+
+'<div style="margin-top:6px"><a class="lk" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent("balonmano ejercicio "+e.t)+'">▶ Buscar en YouTube</a>'+(VID[e.t]?'<a class="lk" target="_blank" rel="noopener" href="'+VID[e.t]+'">🎬 Vídeo relacionado</a>':"")+'<a class="lk" href="#" data-bd="'+e.id+'">🎞 Ver simulación</a>'+(e.v?'<a class="lk" target="_blank" rel="noopener" href="'+esc(e.v)+'">🎬 Mi vídeo</a>':"")+(e.c=='Portería'?'<a class="lk" href="#" data-gk="'+e.id+'">🥅 Portería</a>':"")+(e.src?'<a class="lk" target="_blank" rel="noopener" href="'+esc(e.src)+'">📄 Fuente</a>':"")+'</div><button class="sm pri" data-dt="'+e.id+'">Abrir</button> <button class="sm" data-fav="'+e.id+'">'+(e.fav?'★':'☆')+' Favorito</button> <button class="sm" data-ed="'+e.id+'">Editar</button> <button class="sm" data-del="'+e.id+'">Eliminar</button></div>'}).join("")||'<p class="mut">No hay ejercicios con este filtro.</p>';
+document.querySelectorAll("[data-dt]").forEach(function(a){a.onclick=function(){dtOpen(a.dataset.dt)}});
+document.querySelectorAll("[data-fav]").forEach(function(b){b.onclick=function(){var e=exById(b.dataset.fav);e.fav=!e.fav;save();drawList()}});document.querySelectorAll("[data-ed]").forEach(function(b){b.onclick=function(){edOpen(b.dataset.ed)}});document.querySelectorAll("[data-gk]").forEach(function(a){a.onclick=function(ev){ev.preventDefault();openGK(a.dataset.gk)}});
+document.querySelectorAll("[data-bd]").forEach(function(a){a.onclick=function(ev){ev.preventDefault();openBoard(a.dataset.bd)}});
+document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(b.dataset.arm){S.ex=S.ex.filter(function(e){return e.id!=b.dataset.del});save();drawList()}else{b.dataset.arm=1;b.textContent="¿Seguro? Pulsa otra vez"}}})}
+
+CATS.forEach(function(c){var o=document.createElement("option");o.textContent=c;$("#fC").appendChild(o)});
+$("#fQ").oninput=drawList;$("#fMax").onchange=drawList;$("#fClr").onclick=function(){fAge=fCat=fLv="Todas";$("#fQ").value="";$("#fMax").value="0";drawList()};
+$("#addBtn").onclick=function(){$("#formBox").classList.toggle("hide")};
+$("#cancelEx").onclick=function(){$("#formBox").classList.add("hide")};
+$("#fI").onchange=function(ev){var f=ev.target.files[0];imgData="";if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL("image/jpeg",.72)};im.src=r.result};r.readAsDataURL(f)};
+$("#saveEx").onclick=function(){var t=$("#fT").value.trim();if(!t){$("#msg").textContent="Escribe un título para el ejercicio.";return}
+S.ex.unshift({id:"u"+Date.now(),t:t,c:$("#fC").value,a:$("#fA").value,n:$("#fN").value,d:parseInt($("#fD").value)||10,j:$("#fJ").value.trim(),m:$("#fM").value.trim(),x:$("#fX").value.trim(),img:imgData});
+save();["fT","fJ","fM","fX","fI"].forEach(function(i){$("#"+i).value=""});imgData="";$("#formBox").classList.add("hide");drawList()};
+
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayData(k){if(!S.plan[k])S.plan[k]={team:"Benjamín",items:[],note:""};return S.plan[k]}
+function mins(k){var p=S.plan[k];if(!p)return 0;return p.items.reduce(function(s,id){var e=S.ex.filter(function(x){return x.id==id})[0];return s+(e?e.d:0)},0)}
+function drawCal(){
+$("#mon").textContent=cur.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+var h=["L","M","X","J","V","S","D"].map(function(x){return '<div class="dh">'+x+'</div>'}).join("");
+var first=(cur.getDay()+6)%7,start=new Date(cur.getFullYear(),cur.getMonth(),1-first),tk=key(new Date());
+for(var i=0;i<42;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=key(d),m=mins(k);
+if(i>=35&&d.getMonth()!=cur.getMonth())break;
+h+='<button class="day'+(d.getMonth()!=cur.getMonth()?" out":"")+(k==tk?" today":"")+(k==selDay?" sel":"")+'" data-k="'+k+'"><b>'+d.getDate()+'</b>'+(m?'<span class="m">'+m+' min</span>':"")+'</button>'}
+$("#cal").innerHTML=h;
+document.querySelectorAll(".day").forEach(function(b){b.onclick=function(){selDay=b.dataset.k;drawCal();drawDay()}})}
+$("#prev").onclick=function(){cur.setMonth(cur.getMonth()-1);drawCal()};
+$("#next").onclick=function(){cur.setMonth(cur.getMonth()+1);drawCal()};
+
+function fillSel(){var p=dayData(selDay),s=$("#dSel");s.innerHTML="";
+S.ex.filter(function(e){return match(e,p.team)}).forEach(function(e){var o=document.createElement("option");o.value=e.id;o.textContent=e.c+" · "+e.t+" ("+e.d+" min"+(e.n?", "+e.n:"")+")";s.appendChild(o)})}
+function drawDay(){
+if(!selDay){$("#dayBox").classList.add("hide");return}
+var p=dayData(selDay),p2=selDay.split("-");
+$("#dayBox").classList.remove("hide");
+$("#dayT").textContent=new Date(+p2[0],+p2[1]-1,+p2[2]).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+$("#dTeam").value=p.team;fillSel();
+$("#dList").innerHTML=p.items.map(function(id,i){var e=S.ex.filter(function(x){return x.id==id})[0];if(!e)return"";
+return '<div class="it"><div><b>'+(i+1)+'. '+esc(e.t)+'</b><div class="mut">'+esc(e.c)+' · '+e.d+' min'+(e.n?' · '+e.n:'')+'</div><div class="pr">'+esc(e.x)+'</div></div><div><button class="sm" data-u="'+i+'">↑</button><button class="sm" data-dn="'+i+'">↓</button><button class="sm" data-r="'+i+'">Quitar</button></div></div>'}).join("")||'<p class="mut">Aún no hay ejercicios en esta sesión.</p>';
+$("#dTot").textContent="Duración total: "+mins(selDay)+" min";matUpd();
+$("#dNote").value=p.note;
+document.querySelectorAll("[data-u]").forEach(function(b){b.onclick=function(){var i=+b.dataset.u;if(i>0){var x=p.items[i];p.items[i]=p.items[i-1];p.items[i-1]=x;save();drawDay()}}});document.querySelectorAll("[data-dn]").forEach(function(b){b.onclick=function(){var i=+b.dataset.dn;if(i<p.items.length-1){var x=p.items[i];p.items[i]=p.items[i+1];p.items[i+1]=x;save();drawDay()}}});
+document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){p.items.splice(+b.dataset.r,1);save();drawDay();drawCal()}})}
+$("#dTeam").onchange=function(){dayData(selDay).team=$("#dTeam").value;save();fillSel()};
+$("#dAdd").onclick=function(){var v=$("#dSel").value;if(!v)return;dayData(selDay).items.push(v);save();drawDay();drawCal()};
+$("#dNote").oninput=function(){if(selDay){dayData(selDay).note=$("#dNote").value;save()}};
+
+var VID={'Los diez pases':'https://www.youtube.com/watch?v=znG4y8oQock&t=96s','Pase en círculo rotando':'https://www.youtube.com/watch?v=znG4y8oQock&t=239s','Pase a través del aro':'https://www.youtube.com/watch?v=znG4y8oQock&t=175s','Pases en tríos en movimiento':'https://www.youtube.com/watch?v=znG4y8oQock&t=143s','Pase y seguir en filas':'https://www.youtube.com/watch?v=U5JGR6z1d7A','Pasa y corre':'https://www.youtube.com/watch?v=U5JGR6z1d7A','Pase picado en parejas':'https://www.youtube.com/watch?v=PU1xAGinMq4'};
+var PT={A:{c:'#e03131',l:'A'},D:{c:'#1c7ed6',l:'D'},P:{c:'#f59f00',l:'P'}};
+var BD={pcs:[],arr:[],tmp:null,sel:-1,drag:false,mode:'move'};
+function cl(v,a,b){return Math.max(a,Math.min(b,isNaN(v)?a:v))}
+function bdMsg(t){$('#bdMsg').textContent=t}
+function exById(id){return S.ex.filter(function(e){return e.id==id})[0]}
+function bdFill(){var s=$('#bdEx'),v=s.value;s.innerHTML=`<option value=''>Pizarra libre (sin ejercicio)</option>`+S.ex.map(function(e){return `<option value='${e.id}'>${esc(e.c)} · ${esc(e.t)}${S.boards&&S.boards[e.id]?' ✔':''}</option>`}).join('');s.value=v}
+function bdDraw(){
+var s=$('#bd'),cnt={A:0,D:0,P:0};
+var h=`<defs><marker id='mr' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#2f9e44'/></marker><marker id='mp' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#9c36b5'/></marker></defs>`;
+h+=`<rect class='court' x='1' y='1' width='398' height='438' rx='8'/><path class='ln' d='M80 10A120 120 0 0 0 320 10'/><path class='ln' stroke-dasharray='8 6' d='M20 10A180 180 0 0 0 380 10'/><rect class='ln' x='170' y='0' width='60' height='10'/><line class='ln' x1='0' y1='438' x2='400' y2='438' stroke-dasharray='4 4'/>`;
+BD.arr.concat(BD.tmp?[BD.tmp]:[]).forEach(function(a){var p=a.k=='pass';h+=`<line x1='${a.x1}' y1='${a.y1}' x2='${a.x2}' y2='${a.y2}' stroke='${p?'#9c36b5':'#2f9e44'}' stroke-width='3' ${p?"stroke-dasharray='7 5'":''} marker-end='url(#${p?'mp':'mr'})'/>`});
+BD.pcs.forEach(function(q,i){var st=i==BD.sel?'#000':'#fff';h+=`<g class='pc' data-i='${i}' transform='translate(${q.x} ${q.y})'>`;
+if(q.t=='B')h+=`<circle r='9' fill='#e8590c' stroke='${st}' stroke-width='3'/>`;
+else if(q.t=='C')h+=`<polygon points='0,-12 11,9 -11,9' fill='#868e96' stroke='${st}' stroke-width='2'/>`;
+else{var n=++cnt[q.t];h+=`<circle r='15' fill='${PT[q.t].c}' stroke='${st}' stroke-width='3'/><text y='5' text-anchor='middle' font-size='13' font-weight='700' fill='#fff'>${PT[q.t].l}${n}</text>`}
+h+=`</g>`});
+s.innerHTML=h}
+function svgPt(ev){var s=$('#bd'),p=s.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;var q=p.matrixTransform(s.getScreenCTM().inverse());return{x:cl(q.x,8,392),y:cl(q.y,10,430)}}
+$('#bd').onpointerdown=function(ev){var g=ev.target.closest?ev.target.closest('.pc'):null,p=svgPt(ev);this.setPointerCapture(ev.pointerId);
+if(BD.mode=='move'){BD.sel=g?+g.dataset.i:-1;BD.drag=!!g}else{BD.tmp={k:BD.mode,x1:p.x,y1:p.y,x2:p.x,y2:p.y}}bdDraw()};
+$('#bd').onpointermove=function(ev){var p=svgPt(ev);if(BD.drag&&BD.sel>=0){BD.pcs[BD.sel].x=p.x;BD.pcs[BD.sel].y=p.y;bdDraw()}else if(BD.tmp){BD.tmp.x2=p.x;BD.tmp.y2=p.y;bdDraw()}};
+$('#bd').onpointerup=function(){if(BD.tmp){if(Math.hypot(BD.tmp.x2-BD.tmp.x1,BD.tmp.y2-BD.tmp.y1)>15)BD.arr.push(BD.tmp);BD.tmp=null}BD.drag=false;bdDraw()};
+function bdMode(m){BD.mode=m;[['mMove','move'],['mRun','run'],['mPass','pass']].forEach(function(x){$('#'+x[0]).classList.toggle('on',x[1]==m)})}
+$('#mMove').onclick=function(){bdMode('move')};$('#mRun').onclick=function(){bdMode('run')};$('#mPass').onclick=function(){bdMode('pass')};
+function bdAdd(t){var n=BD.pcs.length;BD.pcs.push({t:t,x:60+(n*37)%280,y:300+(n*23)%100});BD.sel=BD.pcs.length-1;bdMode('move');bdDraw()}
+[['pA','A'],['pD','D'],['pP','P'],['pB','B'],['pC','C']].forEach(function(x){$('#'+x[0]).onclick=function(){bdAdd(x[1])}});
+$('#rSel').onclick=function(){if(BD.sel>=0){BD.pcs.splice(BD.sel,1);BD.sel=-1;bdDraw()}else bdMsg('Toca una ficha para seleccionarla y después pulsa Quitar.')};
+$('#rArr').onclick=function(){BD.arr.pop();bdDraw()};
+$('#rAll').onclick=function(){BD.pcs=[];BD.arr=[];BD.sel=-1;bdDraw()};
+$('#bdTxt').oninput=function(){};
+function bdLoad(id){var b=S.boards&&S.boards[id],e=exById(id);
+if(b){BD.pcs=JSON.parse(JSON.stringify(b.pcs));BD.arr=JSON.parse(JSON.stringify(b.arr));$('#bdTxt').value=b.txt||'';bdMsg('Pizarra guardada cargada.')}
+else{BD.pcs=[];BD.arr=[];$('#bdTxt').value=e?e.x:'';bdMsg(e?'Este ejercicio aún no tiene pizarra: móntala a mano o pulsa “Dibujar con IA”.':'Pizarra libre.')}
+BD.sel=-1;bdDraw()}
+$('#bdEx').onchange=function(){bdLoad(this.value)};
+function openBoard(id){tab(4);bdFill();$('#bdEx').value=id;bdLoad(id);window.scrollTo(0,0)}
+$('#bdSave').onclick=function(){var id=$('#bdEx').value;if(!id){bdMsg('Elige un ejercicio arriba para guardar la pizarra en él.');return}
+S.boards=S.boards||{};S.boards[id]={pcs:JSON.parse(JSON.stringify(BD.pcs)),arr:JSON.parse(JSON.stringify(BD.arr)),txt:$('#bdTxt').value};save();bdFill();$('#bdEx').value=id;bdMsg('Pizarra guardada en este ejercicio.')};
+$('#bdDel').onclick=function(){var id=$('#bdEx').value;if(id&&S.boards&&S.boards[id]){delete S.boards[id];save();bdFill();$('#bdEx').value=id;bdMsg('Pizarra guardada borrada.')}else bdMsg('Este ejercicio no tiene pizarra guardada.')};
+$('#bdAI').onclick=async function(){
+var e=exById($('#bdEx').value);if(!e){bdMsg('Elige un ejercicio arriba para que la IA lo dibuje.');return}
+bdMsg('Dibujando el ejercicio…');
+try{
+var sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;
+if(!sample){bdMsg('La IA no está disponible en esta vista. Ábrela desde tu cuenta de Claude para usarla.');return}
+var p=`Eres entrenador de balonmano de iniciación. Dibuja en una pizarra táctica este ejercicio. La pizarra es media pista vista desde arriba, con la portería arriba. Coordenadas x,y entre 0 y 100: x va de izquierda a derecha (la portería está en x=50) e y=0 es la línea de portería y y=100 el centro de la pista. La línea de 6 m está en y≈27 y la de 9 m en y≈41 (en el centro). Piezas: A atacante, D defensor, P portero, B balón, C cono. Flechas: k=run (carrera o bote) o k=pass (pase). Usa solo lo necesario (máximo 14 piezas y 10 flechas) y deja el dibujo claro.\nEjercicio: ${e.t}. Edad: ${e.a}. Material: ${e.m||'balones'}. Jugadores: ${e.j||'-'}.\nDescripción: ${e.x}\nResponde SOLO con JSON válido: {"piezas":[{"t":"A","x":0,"y":0}],"flechas":[{"k":"run","x1":0,"y1":0,"x2":0,"y2":0}],"explicacion":"explicación breve paso a paso para los niños"}`;
+var r=await sample.json(p);
+var ok=['A','D','P','B','C'];
+BD.pcs=(r.piezas||[]).slice(0,16).filter(function(q){return ok.indexOf(q.t)>=0}).map(function(q){return{t:q.t,x:cl(+q.x*4,8,392),y:cl(+q.y*4.4,14,430)}});
+BD.arr=(r.flechas||[]).slice(0,12).map(function(a){return{k:a.k=='pass'?'pass':'run',x1:cl(+a.x1*4,8,392),y1:cl(+a.y1*4.4,10,430),x2:cl(+a.x2*4,8,392),y2:cl(+a.y2*4.4,10,430)}});
+if(!BD.pcs.length)throw{code:'empty'};
+if(r.explicacion)$('#bdTxt').value=String(r.explicacion);
+BD.sel=-1;bdDraw();bdMsg('Dibujo listo. Mueve o quita lo que quieras y pulsa Guardar en el ejercicio.')
+}catch(er){bdMsg(er&&er.code=='not_granted'?'Has rechazado el permiso para usar la IA.':er&&er.code=='rate_limited'?'Demasiadas peticiones seguidas. Espera un momento.':'No he podido dibujarlo. Inténtalo de nuevo.')}};
+
+var PRE={
+'Pases en tríos en movimiento':{p:'AAAB',f:[[90,390,200,390,310,390,90,390],[110,330,215,340,300,320,215,340],[140,270,210,260,280,260,280,260],[170,200,230,200,300,190,230,200],[190,140,250,130,320,120,190,140]]},
+'Rondo 3 contra 1':{p:'AAADB',f:[[120,300,280,300,200,200,200,270,120,300],[120,300,280,300,200,200,190,250,200,200],[120,300,280,300,200,200,240,260,280,300],[120,300,280,300,200,200,200,285,120,300],[120,300,280,300,200,200,150,270,200,200]]},
+'2 contra 1 en superioridad':{p:'AADPB',f:[[120,330,280,330,200,230,200,22,120,330],[130,270,270,270,190,215,200,22,130,270],[135,230,250,210,150,225,200,22,250,210],[140,190,230,150,170,200,205,24,230,150],[150,160,235,110,175,150,190,24,200,10]]},
+'Lanzamiento tras bote':{p:'APB',f:[[110,340,200,22,110,340],[130,290,200,22,130,290],[160,240,200,22,160,240],[175,200,200,22,175,200],[185,185,190,24,200,10]]},
+'Defensa 1 contra 1':{p:'ADB',f:[[100,300,100,260,100,300],[160,300,160,260,160,300],[240,300,240,260,240,300],[300,300,300,260,300,300],[220,300,220,260,220,300]]}
+};
+BD={pcs:[],fr:[[]],k:0,arr:[],tmp:null,sel:-1,drag:false,mode:'move',pos:null,playing:false,raf:0};
+function pr2(r){var o=[];for(var i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o}
+function bdDraw(){
+var s=$('#bd'),cnt={A:0,D:0,P:0},P=BD.pos||BD.fr[BD.k]||[];
+var h=`<defs><marker id='mr' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#fff'/></marker><marker id='mp' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#ffd43b'/></marker></defs>`;
+h+=`<rect class='court' x='1' y='1' width='398' height='438' rx='8'/><path class='ln' d='M80 10A120 120 0 0 0 320 10'/><path class='ln' stroke-dasharray='8 6' d='M20 10A180 180 0 0 0 380 10'/><rect x='170' y='0' width='60' height='12' fill='#fff' stroke='#e03131' stroke-width='2'/><line class='ln' x1='0' y1='438' x2='400' y2='438'/><path class='ln' d='M150 438A50 50 0 0 1 250 438'/>`;
+BD.arr.concat(BD.tmp?[BD.tmp]:[]).forEach(function(a){var p=a.k=='pass';h+=`<line x1='${a.x1}' y1='${a.y1}' x2='${a.x2}' y2='${a.y2}' stroke='${p?'#ffd43b':'#fff'}' stroke-width='3' ${p?"stroke-dasharray='7 5'":''} marker-end='url(#${p?'mp':'mr'})'/>`});
+BD.pcs.forEach(function(q,i){var p=P[i]||[200,300],sel=i==BD.sel;h+=`<g class='pc' data-i='${i}' transform='translate(${p[0]} ${p[1]})'>`;
+if(sel)h+=`<circle r='21' fill='none' stroke='#fff' stroke-width='2' stroke-dasharray='4 3'/>`;
+if(q.t=='B')h+=`<circle r='8' fill='#ff922b' stroke='#fff' stroke-width='2'/>`;
+else if(q.t=='C')h+=`<polygon points='0,-11 10,8 -10,8' fill='#111' stroke='#fff' stroke-width='1'/>`;
+else{var n=++cnt[q.t],lab=q.t=='P'?'P':n,f=q.t=='A'?'#ffd43b':q.t=='D'?'#e03131':'#2f9e44',tc=q.t=='A'?'#111':'#fff';h+=`<circle r='15' fill='${f}' stroke='#111' stroke-width='2'/><text y='5' text-anchor='middle' font-size='14' font-weight='700' fill='${tc}'>${lab}</text>`}
+h+=`</g>`});
+s.innerHTML=h;$('#kLbl').textContent='Paso '+(BD.k+1)+'/'+BD.fr.length}
+function bdStop(){BD.playing=false;cancelAnimationFrame(BD.raf);BD.pos=null;var b=$('#kPlay');if(b)b.textContent='▶ Reproducir';bdDraw()}
+function bdPlay(){if(BD.fr.length<2||!BD.pcs.length){bdMsg('Añade al menos 2 pasos con fichas para poder reproducir.');return}
+BD.playing=true;$('#kPlay').textContent='⏸ Pausa';var t0=performance.now();
+function step(t){if(!BD.playing)return;var n=BD.fr.length,dur=+$('#kSpd').value,el=(t-t0)/dur,a=BD.k;
+if(a>=n-1){BD.pos=null;if(el>=.8){BD.k=0;t0=t}}
+else if(el>=1){BD.k=a+1;t0=t;BD.pos=null}
+else{var e=el<.5?2*el*el:1-Math.pow(-2*el+2,2)/2;BD.pos=BD.fr[a].map(function(p,i){var q=BD.fr[a+1][i]||p;return[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e]})}
+bdDraw();BD.raf=requestAnimationFrame(step)}
+BD.raf=requestAnimationFrame(step)}
+$('#kPlay').onclick=function(){BD.playing?bdStop():bdPlay()};
+$('#kPrev').onclick=function(){bdStop();BD.k=Math.max(0,BD.k-1);bdDraw()};
+$('#kNext').onclick=function(){bdStop();BD.k=Math.min(BD.fr.length-1,BD.k+1);bdDraw()};
+$('#kAdd').onclick=function(){bdStop();BD.fr.splice(BD.k+1,0,BD.fr[BD.k].map(function(p){return p.slice()}));BD.k++;bdDraw();bdMsg('Paso añadido: mueve las fichas a su nueva posición.')};
+$('#kDel').onclick=function(){bdStop();if(BD.fr.length>1){BD.fr.splice(BD.k,1);BD.k=Math.min(BD.k,BD.fr.length-1);bdDraw()}else bdMsg('Tiene que quedar al menos un paso.')};
+$('#bd').onpointerdown=function(ev){if(BD.playing)bdStop();var g=ev.target.closest?ev.target.closest('.pc'):null,p=svgPt(ev);this.setPointerCapture(ev.pointerId);
+if(BD.mode=='move'){BD.sel=g?+g.dataset.i:-1;BD.drag=!!g}else{BD.tmp={k:BD.mode,x1:p.x,y1:p.y,x2:p.x,y2:p.y}}bdDraw()};
+$('#bd').onpointermove=function(ev){var p=svgPt(ev);if(BD.drag&&BD.sel>=0){BD.fr[BD.k][BD.sel]=[p.x,p.y];bdDraw()}else if(BD.tmp){BD.tmp.x2=p.x;BD.tmp.y2=p.y;bdDraw()}};
+function bdAdd(t){var n=BD.pcs.length,x=60+(n*37)%280,y=300+(n*23)%100;BD.pcs.push({t:t});BD.fr.forEach(function(f){f.push([x,y])});BD.sel=BD.pcs.length-1;bdMode('move');bdDraw()}
+$('#rSel').onclick=function(){if(BD.sel>=0){BD.pcs.splice(BD.sel,1);BD.fr.forEach(function(f){f.splice(BD.sel,1)});BD.sel=-1;bdDraw()}else bdMsg('Toca una ficha para seleccionarla y después pulsa Quitar.')};
+$('#rAll').onclick=function(){bdStop();BD.pcs=[];BD.fr=[[]];BD.k=0;BD.arr=[];BD.sel=-1;bdDraw()};
+function bdSet(pcs,fr,arr,txt){BD.pcs=pcs;BD.fr=fr;BD.arr=arr||[];BD.k=0;BD.sel=-1;BD.pos=null;$('#bdTxt').value=txt||''}
+function bdLoad(id){bdStop();var b=S.boards&&S.boards[id],e=exById(id),pr=e&&PRE[e.t];
+if(b){var fr=b.fr||[b.pcs.map(function(q){return[q.x,q.y]})];bdSet(b.pcs.map(function(q){return{t:q.t}}),JSON.parse(JSON.stringify(fr)),JSON.parse(JSON.stringify(b.arr||[])),b.txt);bdMsg('Simulación guardada cargada.')}
+else if(pr){bdSet(pr.p.split('').map(function(t){return{t:t}}),pr.f.map(pr2),[],e.x);bdMsg('Simulación de ejemplo. Puedes editarla y guardarla.')}
+else{bdSet([],[[]],[],e?e.x:'');bdMsg(e?'Este ejercicio aún no tiene simulación: pulsa “✨ Generar con IA” o montáala a mano.':'Pizarra libre.')}
+bdDraw();if(BD.fr.length>1&&BD.pcs.length)bdPlay()}
+$('#bdSave').onclick=function(){var id=$('#bdEx').value;if(!id){bdMsg('Elige un ejercicio arriba para guardar la simulación en él.');return}
+S.boards=S.boards||{};S.boards[id]={pcs:BD.pcs.map(function(q){return{t:q.t}}),fr:JSON.parse(JSON.stringify(BD.fr)),arr:JSON.parse(JSON.stringify(BD.arr)),txt:$('#bdTxt').value};save();bdFill();$('#bdEx').value=id;bdMsg('Simulación guardada en este ejercicio.')};
+$('#bdAI').textContent='✨ Generar con IA';
+$('#bdAI').onclick=async function(){
+var id=$('#bdEx').value,e=exById(id);if(!e){bdMsg('Elige un ejercicio arriba para que la IA genere su simulación.');return}
+bdStop();bdMsg('Generando la simulación…');
+try{
+var sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;
+if(!sample){bdMsg('La IA no está disponible en esta vista. Ábrela desde tu cuenta de Claude para usarla.');return}
+var p=`Eres entrenador de balonmano de iniciación. Crea una animación tipo pizarra táctica de este ejercicio. La pizarra es media pista vista desde arriba con la portería arriba. Coordenadas x,y entre 0 y 100: x de izquierda a derecha (la portería está en x=50) e y=0 es la línea de portería y y=100 el centro de la pista. La línea de 6 m está en y≈27 y la de 9 m en y≈41 (en el centro).\nPiezas (t): A atacante, D defensor, P portero, B balón, C cono. Lista primero los atacantes, luego defensores, portero, balón y conos. Usa solo las necesarias (máximo 14).\nPasos: entre 4 y 8 pasos que muestren el ejercicio en orden. En cada paso da la posición [x,y] de TODAS las piezas, en el mismo orden que la lista de piezas. Los jugadores se mueven un poco entre pasos. El balón B debe estar en cada paso en la posición de quien lo tiene; cuando hay un pase va a la posición del receptor; en un lanzamiento va a la portería (y≈1). Los conos no se mueven.\nEjercicio: ${e.t}. Edad: ${e.a}. Material: ${e.m||'balones'}. Jugadores: ${e.j||'-'}.\nDescripción: ${e.x}\nResponde SOLO con JSON válido: {"piezas":[{"t":"A"}],"pasos":[[[50,70],[30,80]]],"explicacion":"explicación breve paso a paso para niños"}`;
+var r=await sample.json(p);
+var ok=['A','D','P','B','C'],idx=[],pcs=[];
+(r.piezas||[]).slice(0,14).forEach(function(q,i){if(ok.indexOf(q.t)>=0){idx.push(i);pcs.push({t:q.t})}});
+var fr=(r.pasos||[]).slice(0,8).map(function(st){return idx.map(function(i){var a=(st||[])[i]||[50,70];return[cl(+a[0]*4,8,392),cl(+a[1]*4.4,14,430)]})});
+if(!pcs.length||fr.length<2)throw{code:'empty'};
+bdSet(pcs,fr,[],String(r.explicacion||e.x));
+S.boards=S.boards||{};S.boards[id]={pcs:pcs,fr:JSON.parse(JSON.stringify(fr)),arr:[],txt:$('#bdTxt').value};save();bdFill();$('#bdEx').value=id;
+bdDraw();bdPlay();bdMsg('Simulación generada y guardada en este ejercicio. Puedes moverla y cambiarla.')
+}catch(er){bdMsg(er&&er.code=='not_granted'?'Has rechazado el permiso para usar la IA.':er&&er.code=='rate_limited'?'Demasiadas peticiones seguidas. Espera un momento.':'No he podido generar la simulación. Inténtalo de nuevo.')}};
+
+function SIM(pc,N){var P=[],fr=[],k;
+pc.forEach(function(q){if(q[0]=='B'){P.push(null);return}var a=[];for(k=0;k<N;k++){var i=Math.min(k,q[1].length/2-1);a.push([q[1][2*i],q[1][2*i+1]])}P.push(a)});
+for(k=0;k<N;k++){var r=[];pc.forEach(function(q,i){if(q[0]=='B'){var h=q[1][Math.min(k,q[1].length-1)],c=typeof h=='number'?[P[h][k][0]+11,P[h][k][1]+9]:h;r.push(c[0],c[1])}else r.push(P[i][k][0],P[i][k][1])});fr.push(r)}
+return{p:pc.map(function(q){return q[0]}).join(''),f:fr}}
+function L(a,b,f){return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function path(N,fn){var a=[];for(var k=0;k<N;k++){var c=fn(k);a.push(c[0],c[1])}return a}
+function pW1(){var N=10,pc=[],i;
+for(i=0;i<6;i++)pc.push(['A',path(N,function(k){var an=(i*60+(i%2?-1:1)*k*30)*Math.PI/180,R=70+(i%3)*28;return[200+R*Math.cos(an),255+R*.85*Math.sin(an)]})]);
+var q=pc[0][1];pc.push(['D',path(N,function(k){var j=Math.max(0,k-1);return[q[2*j]+14,q[2*j+1]+10]})]);
+for(i=0;i<6;i++)pc.push(['B',[i]]);return SIM(pc,N)}
+function pW2(){var N=12,pc=[];
+pc.push(['A',[120,400,95,345,145,295,95,245,145,195,120,160,120,160,120,160,140,200,170,260,200,330,240,380]]);
+pc.push(['A',[270,150,270,150,270,150,270,150,270,150,270,150,262,138,252,122]]);
+pc.push(['A',[160,425,160,425,160,425,160,425,160,425,160,425,150,418,135,408,120,400]]);
+[345,295,245,195].forEach(function(y){pc.push(['C',[120,y]])});
+pc.push(['P',[200,24,200,24,200,24,200,24,200,24,200,24,200,24,200,24,215,25,232,26]]);
+pc.push(['B',[0,0,0,0,0,0,1,1,[205,12]]]);return SIM(pc,N)}
+function pP1(){var N=8,pc=[];
+pc.push(['A',[120,250,150,262,215,285,270,325,280,335]]);
+pc.push(['A',[280,250,280,250,240,275,170,300,125,335]]);
+pc.push(['A',[120,310,120,310,120,300,120,270,120,250,120,250,130,262,190,285]]);
+pc.push(['A',[280,310,280,310,280,310,280,290,280,255,280,250]]);
+pc.push(['B',[0,1,2,2,3,3,3,3]]);return SIM(pc,N)}
+function pP3(){var N=9,C=[[120,270],[280,270],[280,380],[120,380]],pc=[];
+C.forEach(function(c,j){pc.push(['A',path(N,function(k){return[c[0]+(k%2?7:-7)*(j%2?-1:1),c[1]+(k%2?-5:5)]})])});
+pc.push(['B',[0,1,2,3,0,1,2,3,0]]);pc.push(['B',[2,3,0,1,2,3,0,1,2]]);return SIM(pc,N)}
+function pP5(){var N=10,T=[[110,340],[290,340],[200,235]],pc=[];
+for(var j=0;j<3;j++)pc.push(['A',path(N,function(k){var s=k/3,i0=Math.floor(s);return L(T[(j+i0)%3],T[(j+i0+1)%3],s-i0)})]);
+pc.push(['B',[0,1,2,0,1,2,0,1,2,0]]);return SIM(pc,N)}
+function pP4(a,d){a=Math.max(3,Math.min(6,a));d=Math.max(1,Math.min(3,d));var N=10,pc=[],hb=[],i,k;
+for(k=0;k<N;k++)hb.push(k%a);
+for(i=0;i<a;i++){var an=i/a*6.283-1.57;pc.push(['A',path(N,function(k){return[200+95*Math.cos(an)+(k%2?4:-4),300+85*Math.sin(an)]})])}
+for(i=0;i<d;i++)pc.push(['D',path(N,function(k){var h=hb[k]/a*6.283-1.57+i*2.1+.3;return[200+50*Math.cos(h),300+45*Math.sin(h)]})]);
+pc.push(['B',hb]);return SIM(pc,N)}
+function pL1(opp){var N=12,pc=[],Q=[110,340],Z=[[160,190],[200,176],[240,190]],Tg=[[235,10],[165,10],[225,12]],hb=[],k;
+for(var j=0;j<3;j++)pc.push(['A',path(N,function(k){var t=k-4*j,q=[Q[0]-j*14,Q[1]+30+j*18];return t<0?q:t<=3?L(q,Z[j],(t+1)/4):L(Z[j],[90,395],Math.min(1,(t-3)/3))})]);
+pc.push(['P',path(N,function(k){var j=Math.floor(k/4);return k%4==3?[200+(Tg[j][0]-200)*(j==1?.8:-.5),25]:[200,24]})]);
+if(opp)pc.push(['D',path(N,function(k){return[200+(k%2?8:-8),150]})]);
+for(k=0;k<N;k++){var j2=Math.floor(k/4);hb.push(k%4==3?Tg[j2]:j2)}
+pc.push(['B',hb]);return SIM(pc,N)}
+function pL3(){var N=10,pc=[];
+for(var j=0;j<2;j++)pc.push(['A',path(N,function(k){return[(j?270:130)+(j?-1:1)*Math.min(k,8)*8,430-k*29]})]);
+pc.push(['P',path(N,function(k){return[200+(k>7?18:0),24]})]);
+pc.push(['B',[0,1,0,1,0,1,0,1,0,[225,10]]]);return SIM(pc,N)}
+function pA1(a,d){a=Math.max(1,Math.min(5,a));d=Math.max(0,Math.min(4,d));
+var S=[[60,110],[110,170],[200,195],[290,170],[340,110]],ix={1:[2],2:[1,3],3:[1,2,3],4:[0,1,3,4],5:[0,1,2,3,4]}[a],N=11,m=Math.floor(a/2),pc=[],hb=[],i,k;
+for(k=0;k<N;k++)hb.push(k<8?k%a:k<10?m:[208,10]);
+function ap(i,k){var s=S[ix[i]];if(i==m&&k>=8)return k==8?[(s[0]+200)/2,(s[1]+120)/2]:[200,k==9?105:100];return k<2?L([s[0],s[1]+55],s,k/2):s}
+for(i=0;i<a;i++)pc.push(['A',path(N,function(k){return ap(i,k)})]);
+for(i=0;i<d;i++)pc.push(['D',path(N,function(k){var hx=ap(hb[Math.min(k,9)],k)[0];return[200+(hx-200)*.55+(i-(d-1)/2)*50+(k%2?5:-5),140+(k>=9?18:0)]})]);
+pc.push(['P',path(N,function(k){return[k>=10?190:200,k>=10?26:24]})]);pc.push(['B',hb]);return SIM(pc,N)}
+function pD1(){var N=10,pc=[];
+pc.push(['A',path(N,function(k){return[200+90*Math.sin(k*.9),310]})]);
+pc.push(['D',path(N,function(k){return[200+86*Math.sin((k-1)*.9),268]})]);
+pc.push(['C',[110,310]]);pc.push(['C',[290,310]]);pc.push(['B',[0]]);return SIM(pc,N)}
+function pG1(){var N=12,S=[[110,170],[200,195],[290,170]],X=[165,235,175,225,200,170],pc=[],hb=[],k;
+S.forEach(function(s,i){pc.push(['A',path(N,function(k){var on=Math.floor(k/2)%3==i&&k%2;return[s[0]+(on?(200-s[0])*.1:0),s[1]-(on?14:0)]})])});
+pc.push(['P',path(N,function(k){return k%2?[200+(X[k>>1]-200)*.75,25]:[200,24]})]);
+for(k=0;k<N;k++)hb.push(k%2?[X[k>>1],10]:Math.floor(k/2)%3);pc.push(['B',hb]);return SIM(pc,N)}
+function pJ2(){var N=12,pc=[];
+function pf(x0,i){return path(N,function(k){var t=k-4*i,q=[x0,375+i*20];return t<0||t>3?q:t<3?L(q,[x0,200],t/2):L([x0,200],q,.6)})}
+for(var i=0;i<3;i++)pc.push(['A',pf(100,i)]);for(i=0;i<3;i++)pc.push(['D',pf(300,i)]);
+pc.push(['C',[100,200]]);pc.push(['C',[300,200]]);
+pc.push(['B',[0,0,0,0,1,1,1,1,2,2,2,2]]);pc.push(['B',[3,3,3,3,4,4,4,4,5,5,5,5]]);return SIM(pc,N)}
+function pC1(){var N=10,pc=[],hb=[],i;
+for(i=0;i<8;i++)pc.push(['A',path(N,function(k){var an=i*.785-1.57,R=95+6*Math.sin(k*.7+i);return[200+R*Math.cos(an),290+R*.9*Math.sin(an)]})]);
+for(i=0;i<N;i++)hb.push(i%8);pc.push(['B',hb]);return SIM(pc,N)}
+function simFor(e){var t=(e.t+' '+e.c).toLowerCase(),m=e.t.match(/(\d) contra (\d)/),c=e.c;
+if(/rondo/.test(t)&&m)return pP4(+m[1],+m[2]);
+if(c=='Vuelta a la calma'||/estiramiento|respiraci/.test(t))return pC1();
+if(/relevo/.test(t))return pJ2();
+if(c=='Portería')return pG1();
+if(c=='Defensa'&&m&&m[1]=='1'&&m[2]=='1')return pD1();
+if(m)return pA1(+m[1],+m[2]);
+if(c=='Defensa')return /espejo|desplaz|pasillo|cierre|sal a la|marcaje|quita|tierra|esquinas/.test(t)?pD1():pA1(3,3);
+if(c=='Lanzamiento')return /contraataque|corre y tira|carrera/.test(t)?pL3():pL1(/oposici|defensor|fint|suspens/.test(t));
+if(c=='Calentamiento')return /slalom|zigzag|conos|obst|circuito|aros|rombo|carrera/.test(t)?pW2():pW1();
+if(c=='Pase y recepción')return /cuadrado|círculo|circulo|rotando|aro/.test(t)?pP3():/tríos|tuya|triángulo|desmarque/.test(t)?pP5():pP1();
+if(c=='Ataque')return pA1(3,2);
+if(c=='Juegos y relevos')return pP4(4,2);
+return pP1()}
+function bdLoad(id){bdStop();var b=S.boards&&S.boards[id],e=exById(id);
+if(b){var fr=b.fr||[b.pcs.map(function(q){return[q.x,q.y]})];bdSet(b.pcs.map(function(q){return{t:q.t}}),JSON.parse(JSON.stringify(fr)),JSON.parse(JSON.stringify(b.arr||[])),b.txt);bdMsg('Simulación guardada cargada.')}
+else if(e){var s=simFor(e);bdSet(s.p.split('').map(function(t){return{t:t}}),s.f.map(pr2),[],e.x);bdMsg('Simulación del ejercicio. Puedes editarla y guardarla, o pulsar “✨ Generar con IA” para otra versión a medida.')}
+else{bdSet([],[[]],[],'');bdMsg('Pizarra libre.')}
+bdDraw();if(BD.fr.length>1&&BD.pcs.length)bdPlay()}
+
+var FAV=false,editId=null;
+function ensureSeeds(){SEED.concat(SEED2,SEED3,SEED4,SEED5).forEach(function(e){if(!S.ex.some(function(x){return x.id==e.id}))S.ex.push(e)});S.ex.forEach(function(e){if(!e.n)e.n=LV[e.id]||'Medio'})}
+$('#expBtn').onclick=function(){$('#bkBox').classList.toggle('hide')};
+$('#bkGen').onclick=function(){$('#bkT').value=JSON.stringify(S)};
+$('#bkCopy').onclick=function(){var t=$('#bkT');t.select();try{navigator.clipboard.writeText(t.value);$('#msg').textContent='Copiado.'}catch(e){$('#msg').textContent='Selecciona el texto y cópialo a mano.'}};
+$('#bkF').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#bkT').value=r.result};r.readAsText(f)};
+$('#bkRes').onclick=function(){try{var o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.ex)||typeof o.plan!='object')throw 0;S=o;ensureSeeds();save();drawList();drawCal();$('#msg').textContent='Copia restaurada.'}catch(e){$('#msg').textContent='El texto no es una copia válida.'}};
+function edOpen(id){var e=exById(id);if(!e)return;editId=id;$('#formBox').classList.remove('hide');$('#fT').value=e.t;$('#fC').value=e.c;$('#fA').value=e.a;$('#fN').value=e.n||'Medio';$('#fD').value=e.d;$('#fJ').value=e.j||'';$('#fM').value=e.m||'';$('#fX').value=e.x||'';$('#fV').value=e.v||'';imgData='';$('#saveEx').textContent='Guardar cambios';window.scrollTo(0,0)}
+$('#saveEx').onclick=function(){var t=$('#fT').value.trim();if(!t){$('#msg').textContent='Escribe un título para el ejercicio.';return}
+var v=$('#fV').value.trim();if(v&&!/^https?:\/\//i.test(v))v='';
+var o={t:t,c:$('#fC').value,a:$('#fA').value,n:$('#fN').value,d:parseInt($('#fD').value)||10,j:$('#fJ').value.trim(),m:$('#fM').value.trim(),x:$('#fX').value.trim(),v:v};
+if(editId){var e=exById(editId);for(var k in o)e[k]=o[k];if(imgData)e.img=imgData}else{o.id='u'+Date.now();o.img=imgData;o.src='';S.ex.unshift(o)}
+save();editId=null;imgData='';$('#saveEx').textContent='Guardar ejercicio';['fT','fJ','fM','fX','fV','fI'].forEach(function(i){$('#'+i).value=''});$('#formBox').classList.add('hide');drawList()};
+$('#cancelEx').onclick=function(){editId=null;$('#saveEx').textContent='Guardar ejercicio';$('#formBox').classList.add('hide')};
+$('#fFav').onclick=function(){FAV=!FAV;this.textContent=(FAV?'★':'☆')+' Solo favoritos';this.classList.toggle('on',FAV);drawList()};
+$('#fClr').onclick=function(){fAge=fCat=fLv='Todas';FAV=false;$('#fFav').textContent='☆ Solo favoritos';$('#fFav').classList.remove('on');$('#fQ').value='';$('#fMax').value='0';drawList()};
+function matUpd(){var p=dayData(selDay),m=[];p.items.forEach(function(id){var e=exById(id);if(e&&e.m)e.m.split(/[,;]/).forEach(function(x){x=x.trim().toLowerCase();if(x&&!/^(sin material|ninguno)$/.test(x)&&m.indexOf(x)<0)m.push(x)})});
+$('#dMat').textContent=m.length?'🎯 Material para la sesión: '+m.join(', '):'';
+$('#tpL').innerHTML=(S.tpl||[]).map(function(t,i){return `<option value='${i}'>${esc(t.n)}</option>`}).join('')}
+function addDays(k,n){var q=k.split('-');return key(new Date(+q[0],+q[1]-1,+q[2]+n))}
+$('#cpB').onclick=function(){var t=$('#cpD').value,w=+$('#cpW').value;if(!t||!selDay){$('#msg').textContent='Elige la fecha a la que copiar.';return}
+var src=dayData(selDay);for(var i=0;i<=w;i++){var k=addDays(t,7*i);if(k==selDay)continue;var d=dayData(k);d.team=src.team;d.items=d.items.concat(src.items);d.note=(d.note?d.note+'\n':'')+src.note}
+save();drawCal();$('#msg').textContent='Sesión copiada.'};
+$('#tpS').onclick=function(){var n=$('#tpN').value.trim();if(!n||!selDay)return;var p=dayData(selDay);S.tpl=S.tpl||[];S.tpl.push({n:n,team:p.team,items:p.items.slice(),note:p.note});save();$('#tpN').value='';matUpd();$('#msg').textContent='Plantilla guardada.'};
+$('#tpA').onclick=function(){var t=(S.tpl||[])[+$('#tpL').value];if(!t||!selDay)return;var d=dayData(selDay);d.team=t.team;d.items=d.items.concat(t.items);d.note=(d.note?d.note+'\n':'')+t.note;save();drawDay();drawCal()};
+var TM={i:0,left:0,run:false,iv:0};
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function tmDraw(){var p=dayData(selDay),e=exById(p.items[TM.i]),nx=exById(p.items[TM.i+1]);if(!e)return;
+$('#tmBody').innerHTML=`<div class='mut'>Ejercicio ${TM.i+1} de ${p.items.length}</div><h2 style='margin:4px 0'>${esc(e.t)}</h2><span class='tag'>${esc(e.c)}</span>${e.n?`<span class='tag'>${e.n}</span>`:''}<div class='big'>${fmt(TM.left)}</div><div class='mut'>🎯 Material: ${esc(e.m||'-')}</div><p>${esc(e.x)}</p>${nx?`<div class='mut'>Siguiente: ${esc(nx.t)} (${nx.d} min)</div>`:`<div class='mut'>Último ejercicio</div>`}`;
+$('#tmPlay').textContent=TM.run?'⏸ Pausa':'▶ Empezar'}
+function tmGo(i){var p=dayData(selDay);if(i<0||i>=p.items.length)return;clearInterval(TM.iv);TM.run=false;TM.i=i;TM.left=(exById(p.items[i])||{d:10}).d*60;tmDraw()}
+$('#trB').onclick=function(){if(!selDay||!dayData(selDay).items.length){$('#msg').textContent='Añade ejercicios a la sesión primero.';return}$('#tm').classList.remove('hide');tmGo(0)};
+$('#tmPlay').onclick=function(){if(TM.run){clearInterval(TM.iv);TM.run=false}else{TM.run=true;TM.iv=setInterval(function(){TM.left=Math.max(0,TM.left-1);if(!TM.left){clearInterval(TM.iv);TM.run=false}tmDraw()},1000)}tmDraw()};
+$('#tmPrev').onclick=function(){tmGo(TM.i-1)};$('#tmNext').onclick=function(){tmGo(TM.i+1)};
+$('#tmClose').onclick=function(){clearInterval(TM.iv);TM.run=false;$('#tm').classList.add('hide')};
+$('#tmSim').onclick=function(){var id=dayData(selDay).items[TM.i];$('#tmClose').onclick();openBoard(id)};
+var GK={sh:[],play:false,raf:0,cur:null,last:-1};
+var ZN=['sup. izq','sup. centro','sup. der','medio izq','centro','medio der','inf. izq','inf. centro','inf. der'];
+function zc(z){return[40+((z%3)+.5)*106.7,40+(Math.floor(z/3)+.5)*71]}
+function gkFill(){var s=$('#gkEx'),v=s.value;s.innerHTML=`<option value=''>Pizarra libre</option>`+S.ex.filter(function(e){return e.c=='Portería'}).map(function(e){return `<option value='${e.id}'>${esc(e.t)}${S.gk&&S.gk[e.id]?' ✔':''}</option>`}).join('');s.value=v}
+function gkSeq(e){var t=(e.t+' '+e.x).toLowerCase(),z=/bajo|raso|piernas/.test(t)?[6,7,8,6,8,7]:/alto|hombro|cabeza/.test(t)?[0,1,2,2,0,1]:/esquina|extremo|ángulo/.test(t)?[0,2,6,8,0,2,6,8]:[3,0,5,8,1,6,4,2];return z.map(function(q,i){return{z:q,s:i%3==2?0:1}})}
+function gkDraw(){var c=GK.cur||{gx:200,gy:146,bx:200,by:392,br:13,txt:''},h='',i;
+h+=`<rect x='40' y='40' width='320' height='213' fill='rgba(255,255,255,.14)' stroke='#fff' stroke-width='8'/>`;
+for(i=1;i<3;i++)h+=`<line x1='${40+i*106.7}' y1='40' x2='${40+i*106.7}' y2='253' stroke='#fff' stroke-opacity='.45'/><line x1='40' y1='${40+i*71}' x2='360' y2='${40+i*71}' stroke='#fff' stroke-opacity='.45'/>`;
+h+=`<line x1='0' y1='270' x2='400' y2='270' stroke='#fff' stroke-width='2'/>`;
+GK.sh.forEach(function(q,i){var p=zc(q.z);h+=`<circle cx='${p[0]}' cy='${p[1]}' r='15' fill='${q.s?'#2f9e44':'#e03131'}' fill-opacity='.8' stroke='#fff' stroke-width='2'/><text x='${p[0]}' y='${p[1]+5}' text-anchor='middle' font-weight='700' fill='#fff'>${i+1}</text>`});
+h+=`<g transform='translate(${c.gx} ${c.gy})'><circle cy='-34' r='13' fill='#f59f00' stroke='#111' stroke-width='2'/><rect x='-16' y='-22' width='32' height='56' rx='6' fill='#2f9e44' stroke='#111' stroke-width='2'/><g stroke='#111' stroke-width='5' stroke-linecap='round'><line x1='-16' y1='-14' x2='-46' y2='-34'/><line x1='16' y1='-14' x2='46' y2='-34'/><line x1='-9' y1='34' x2='-18' y2='66'/><line x1='9' y1='34' x2='18' y2='66'/></g></g>`;
+h+=`<circle cx='200' cy='392' r='3' fill='#fff'/><circle cx='${c.bx}' cy='${c.by}' r='${c.br}' fill='#ff922b' stroke='#fff' stroke-width='2'/>`;
+if(c.txt)h+=`<text x='200' y='330' text-anchor='middle' font-size='34' font-weight='800' fill='#fff' stroke='#111' stroke-width='1'>${c.txt}</text>`;
+$('#gk').innerHTML=h;
+$('#gkList').innerHTML=GK.sh.map(function(q,i){return `<button class='chip ${q.s?'on':''}' data-gs='${i}'>${i+1} · ${ZN[q.z]} · ${q.s?'Parada':'Gol'}</button>`}).join('');
+document.querySelectorAll('[data-gs]').forEach(function(b){b.onclick=function(){GK.sh[+b.dataset.gs].s^=1;gkDraw()}})}
+$('#gk').onclick=function(ev){if(GK.play)return;var p=this.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;var q=p.matrixTransform(this.getScreenCTM().inverse());if(q.x<40||q.x>360||q.y<40||q.y>253)return;GK.sh.push({z:Math.min(2,Math.floor((q.y-40)/71))*3+Math.min(2,Math.floor((q.x-40)/106.7)),s:1});gkDraw()};
+function gkStop(){GK.play=false;cancelAnimationFrame(GK.raf);GK.cur=null;$('#gkPlay').textContent='▶ Reproducir';gkDraw()}
+$('#gkPlay').onclick=function(){if(GK.play){gkStop();return}if(!GK.sh.length){$('#gkSc').textContent='Añade tiros tocando la portería.';return}
+GK.play=true;GK.last=-1;this.textContent='⏸ Pausa';var t0=performance.now(),D=1800,sc=[0,0];
+function st(t){if(!GK.play)return;var el=t-t0,i=Math.floor(el/D);
+if(i>=GK.sh.length){GK.play=false;GK.cur=null;$('#gkPlay').textContent='▶ Reproducir';$('#gkSc').textContent='Resultado: '+sc[0]+' paradas · '+sc[1]+' goles';gkDraw();return}
+var q=GK.sh[i];if(!q){gkStop();return}var f=(el-i*D)/D,tg=zc(q.z),gz=q.s?q.z:Math.floor(q.z/3)*3+(q.z%3==1?0:2-q.z%3),gt=zc(gz),bf=Math.min(1,Math.max(0,(f-.2)/.45)),gf=Math.min(1,Math.max(0,(f-.3)/.45)),ball=L([200,392],tg,bf);
+GK.cur={gx:200+(gt[0]-200)*gf,gy:146+(gt[1]-146)*gf*.8,bx:ball[0],by:ball[1],br:13-6*bf,txt:f>.75?(q.s?'¡Parada!':'¡Gol!'):''};
+if(f>.74&&GK.last!=i){GK.last=i;sc[q.s?0:1]++}
+gkDraw();GK.raf=requestAnimationFrame(st)}
+GK.raf=requestAnimationFrame(st)};
+$('#gkUndo').onclick=function(){GK.sh.pop();gkDraw()};
+$('#gkClr').onclick=function(){gkStop();GK.sh=[];$('#gkSc').textContent='';gkDraw()};
+$('#gkSave').onclick=function(){var id=$('#gkEx').value;if(!id){$('#gkSc').textContent='Elige un ejercicio de portería para guardar.';return}S.gk=S.gk||{};S.gk[id]={sh:JSON.parse(JSON.stringify(GK.sh))};save();gkFill();$('#gkEx').value=id;$('#gkSc').textContent='Guardado.'};
+function gkLoad(id){gkStop();var e=exById(id);GK.sh=S.gk&&S.gk[id]?JSON.parse(JSON.stringify(S.gk[id].sh)):e?gkSeq(e):[];$('#gkSc').textContent='';gkDraw()}
+$('#gkEx').onchange=function(){gkLoad(this.value)};
+function openGK(id){tab(5);gkFill();$('#gkEx').value=id;gkLoad(id);window.scrollTo(0,0)}
+
+var EQ={t:null,v:'att',d:null,ed:null,arm:null};
+function fd(k){var q=k.split('-');return new Date(+q[0],+q[1]-1,+q[2]).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}
+function eqEns(){S.teams=S.teams||[];S.pl=S.pl||[];S.att=S.att||{};if(!EQ.d)EQ.d=key(new Date());if(!S.teams.some(function(t){return t.id==EQ.t}))EQ.t=S.teams[0]?S.teams[0].id:null}
+function eqPl(){return S.pl.filter(function(p){return p.tm==EQ.t}).sort(function(a,b){return(+a.num||999)-(+b.num||999)||a.n.localeCompare(b.n)})}
+function eqDraw(){eqEns();
+$('#eqSel').innerHTML=S.teams.length?S.teams.map(function(t){return `<option value='${t.id}'>${esc(t.n)}</option>`}).join(''):`<option value=''>Sin equipos</option>`;$('#eqSel').value=EQ.t||'';
+document.querySelectorAll('#eqSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.v==EQ.v)});
+var B=$('#eqBody'),h='';
+if(!EQ.t){B.innerHTML=`<div class='card empty'><p>Crea tu primer equipo con “+ Equipo” (por ejemplo, Alevín A) y añade a tus jugadores.</p></div>`;return}
+var pl=eqPl();
+if(EQ.v=='pl'){
+h+=`<div class='card' style='margin-bottom:12px'><div class='f2'><div><label>Nombre o apodo</label><input id='plN' placeholder='Ej. Unai'></div><div><label>Dorsal</label><input id='plD' inputmode='numeric'></div></div><div class='f2'><div><label>Posición</label><select id='plP'><option value=''>—</option><option>Portero</option><option>Extremo</option><option>Lateral</option><option>Central</option><option>Pivote</option></select></div><div><label>Nota</label><input id='plT' placeholder='Opcional'></div></div><div class='row' style='margin-top:8px'><button class='pri' id='plOk'>${EQ.ed?'Guardar cambios':'+ Añadir jugador'}</button>${EQ.ed?`<button id='plCa'>Cancelar</button>`:''}</div><p class='mut' style='margin:0'>Consejo: usa solo nombre de pila o apodo. Los datos se guardan únicamente en este navegador.</p></div><div class='card'><b>${pl.length} jugadores</b>`;
+pl.forEach(function(p){h+=`<div class='pr2'><div class='pn'><b>${p.num?'#'+esc(p.num)+' ':''}${esc(p.n)}</b><span class='mut'>${esc(p.pos||'')}${p.note?' · '+esc(p.note):''}</span></div><div><button class='sm' data-pe='${p.id}'>Editar</button> <button class='sm' data-pd='${p.id}'>${EQ.arm==p.id?'¿Seguro?':'Eliminar'}</button></div></div>`});h+=`</div>`}
+else if(EQ.v=='att'){
+var k=EQ.d+'|'+EQ.t,R=S.att[k]||{r:{},n:''},c={p:0,t:0,a:0,j:0},pd=S.plan&&S.plan[EQ.d];
+pl.forEach(function(p){var s=R.r[p.id];if(s)c[s]++});
+h+=`<div class='card'><div class='row'><input type='date' id='atD' value='${EQ.d}' style='width:auto'><button class='sm' data-a='today'>Hoy</button></div>`;
+if(pd&&pd.items.length)h+=`<p class='mut'>📅 Sesión planificada: ${pd.items.length} ejercicios · ${mins(EQ.d)} min</p>`;
+h+=`<div class='kpi'><span>✔ ${c.p}</span><span>⏰ ${c.t}</span><span>📝 ${c.j}</span><span>✖ ${c.a}</span><span class='mut'>de ${pl.length}</span></div><div class='row'><button class='sm' data-a='all'>Todos vinieron</button><button class='sm' data-a='clr'>Limpiar</button></div>`;
+if(!pl.length)h+=`<p class='mut'>Este equipo aún no tiene jugadores: añádelos en la pestaña Jugadores.</p>`;
+pl.forEach(function(p){var s=R.r[p.id];h+=`<div class='pr2'><div class='pn'><b>${p.num?'#'+esc(p.num)+' ':''}${esc(p.n)}</b><span class='mut'>${esc(p.pos||'')}</span></div><div class='st'>`+[['p','✔','Vino'],['t','⏰','Tarde'],['j','📝','Justificada'],['a','✖','Falta']].map(function(x){return `<button class='${s==x[0]?'on s_'+x[0]:''}' data-p='${p.id}' data-s='${x[0]}' title='${x[2]}'>${x[1]}</button>`}).join('')+`</div></div>`});
+h+=`<label>Notas de la sesión</label><textarea id='atN' rows='2'>${esc(R.n)}</textarea><p class='mut' style='margin-bottom:0'>✔ vino · ⏰ llegó tarde · 📝 falta justificada · ✖ falta</p></div>`}
+else{
+var ks=Object.keys(S.att).filter(function(k){return k.split('|')[1]==EQ.t}).sort().reverse();
+h+=`<div class='card' style='margin-bottom:12px'><b>Asistencia por jugador</b><p class='mut' style='margin:2px 0 0'>${ks.length} sesiones registradas</p>`;
+pl.forEach(function(p){var c={p:0,t:0,a:0,j:0};ks.forEach(function(k){var s=S.att[k].r[p.id];if(s)c[s]++});var rec=c.p+c.t+c.a+c.j,pc=rec?Math.round((c.p+c.t)*100/rec):0;h+=`<div class='pr2'><div class='pn'><b>${esc(p.n)}</b><span class='mut'>✔${c.p} ⏰${c.t} 📝${c.j} ✖${c.a}</span></div><div style='display:flex;align-items:center;gap:8px;width:45%'><div class='bar'><i style='width:${pc}%'></i></div><b>${pc}%</b></div></div>`});
+h+=`</div><div class='card'><b>Historial</b>`+ks.slice(0,30).map(function(k){var r=S.att[k].r,n=0,t=0;for(var id in r){t++;if(r[id]=='p'||r[id]=='t')n++}return `<div class='pr2'><div class='pn'><b>${fd(k.split('|')[0])}</b><span class='mut'>${n} de ${t} registrados</span></div><button class='sm' data-hs='${k.split('|')[0]}'>Abrir</button></div>`}).join('')+`</div>`}
+B.innerHTML=h;
+if(EQ.v=='pl'&&EQ.ed){var q=S.pl.filter(function(x){return x.id==EQ.ed})[0];if(q){$('#plN').value=q.n;$('#plD').value=q.num||'';$('#plP').value=q.pos||'';$('#plT').value=q.note||''}}}
+$('#eqBody').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var k=EQ.d+'|'+EQ.t,d=b.dataset,R;
+if(d.p){R=S.att[k]||(S.att[k]={r:{},n:''});if(R.r[d.p]==d.s)delete R.r[d.p];else R.r[d.p]=d.s;save();eqDraw()}
+else if(d.a){R=S.att[k]||(S.att[k]={r:{},n:''});if(d.a=='today')EQ.d=key(new Date());else if(d.a=='all')eqPl().forEach(function(p){R.r[p.id]='p'});else R.r={};save();eqDraw()}
+else if(d.hs){EQ.d=d.hs;EQ.v='att';eqDraw()}
+else if(d.pe){EQ.ed=d.pe;eqDraw()}
+else if(d.pd){if(EQ.arm==d.pd){S.pl=S.pl.filter(function(p){return p.id!=d.pd});EQ.arm=null;save()}else EQ.arm=d.pd;eqDraw()}
+else if(b.id=='plOk'){var n=$('#plN').value.trim();if(!n){$('#msg').textContent='Escribe el nombre o apodo.';return}var o={n:n,num:$('#plD').value.trim(),pos:$('#plP').value,note:$('#plT').value.trim()};if(EQ.ed){var p=S.pl.filter(function(x){return x.id==EQ.ed})[0];for(var q in o)p[q]=o[q]}else{o.id='j'+Date.now()+Math.floor(Math.random()*99);o.tm=EQ.t;S.pl.push(o)}EQ.ed=null;save();eqDraw()}
+else if(b.id=='plCa'){EQ.ed=null;eqDraw()}};
+$('#eqBody').onchange=function(ev){if(ev.target.id=='atD'&&ev.target.value){EQ.d=ev.target.value;eqDraw()}};
+$('#eqBody').oninput=function(ev){if(ev.target.id=='atN'){var k=EQ.d+'|'+EQ.t;(S.att[k]||(S.att[k]={r:{},n:''})).n=ev.target.value;save()}};
+$('#eqSel').onchange=function(){EQ.t=this.value;EQ.ed=null;eqDraw()};
+$('#eqSeg').onclick=function(ev){var b=ev.target.closest('button');if(b){EQ.v=b.dataset.v;EQ.ed=null;eqDraw()}};
+$('#eqNew').onclick=function(){$('#eqForm').classList.toggle('hide');$('#eqName').focus()};
+$('#eqOk').onclick=function(){var n=$('#eqName').value.trim();if(!n)return;eqEns();var t={id:'t'+Date.now(),n:n};S.teams.push(t);EQ.t=t.id;$('#eqName').value='';$('#eqForm').classList.add('hide');save();eqDraw()};
+$('#eqDel').onclick=function(){if(!EQ.t)return;if(this.dataset.arm){S.teams=S.teams.filter(function(t){return t.id!=EQ.t});S.pl=S.pl.filter(function(p){return p.tm!=EQ.t});Object.keys(S.att).forEach(function(k){if(k.split('|')[1]==EQ.t)delete S.att[k]});EQ.t=null;delete this.dataset.arm;this.textContent='Eliminar equipo';save();eqDraw()}else{this.dataset.arm=1;this.textContent='¿Seguro? Se borran sus jugadores'}};
+function segSet(n){document.querySelectorAll('.segp button').forEach(function(b){b.classList.toggle('on',b.dataset.s==n)})}
+['v4','v5'].forEach(function(id){var d=document.createElement('div');d.className='seg segp';d.innerHTML=`<button data-s='4'>Pizarra táctica</button><button data-s='5'>Portería</button>`;var s=$('#'+id);s.insertBefore(d,s.firstChild);d.onclick=function(ev){var b=ev.target.closest('button');if(b)tab(+b.dataset.s)}});
+function tab(n){[1,2,3,4,5,6].forEach(function(i){var s=$('#v'+i);if(s)s.classList.toggle('hide',n!=i)});
+document.querySelectorAll('.nb button').forEach(function(b){var m=+b.dataset.s;b.classList.toggle('on',m==n||(m==4&&n==5))});
+if(n==2)drawCal();if(n==4){bdFill();bdDraw();segSet(4)}if(n==5){gkFill();gkDraw();segSet(5)}if(n==6)eqDraw();window.scrollTo(0,0)}
+document.querySelectorAll('.nb button').forEach(function(b){b.onclick=function(){tab(+b.dataset.s)}});
+$('#thm').onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+(function(){var q=$('#fQ').parentNode,dt=document.createElement('details'),bd=document.createElement('div'),rw=document.createElement('div');dt.className='mf';dt.innerHTML='<summary>Más filtros</summary>';rw.className='row';['#fMax','#fFav','#fClr'].forEach(function(s){rw.appendChild($(s))});bd.appendChild($('#lvls'));bd.appendChild($('#cats'));bd.appendChild(rw);dt.appendChild(bd);q.parentNode.insertBefore(dt,q.nextSibling);if(innerWidth>700)dt.open=true})();
+var _m=$('#msg');new MutationObserver(function(){if(_m.textContent){clearTimeout(_m._t);_m._t=setTimeout(function(){_m.textContent=''},4500)}}).observe(_m,{childList:true,characterData:true,subtree:true});
+
+function LNG(){return S.lang=='eu'?'Responde en euskera (euskara batua). ':''}
+function Tt(e){var o=S.lang=='eu'&&S.eu&&S.eu[e.id];return o?o:{t:e.t,x:e.x,m:e.m}}
+function ez(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+var EUM={'Ejercicios':'Ariketak','Calendario':'Egutegia','Equipos':'Taldeak','Pizarra':'Arbela','IA':'AA','Ejercicios · Entrenamientos · Equipos':'Ariketak · Entrenamenduak · Taldeak','Todas':'Denak','Benjamín':'Benjamina','Alevín':'Alebina','Benjamín y alevín':'Benjamina eta alebina','Fácil':'Erraza','Medio':'Ertaina','Difícil':'Zaila','Calentamiento':'Berotzea','Pase y recepción':'Pasea eta harrera','Lanzamiento':'Jaurtiketa','Portería':'Atezaintza','Defensa':'Defentsa','Ataque':'Erasoa','Juegos y relevos':'Jolasak eta erreleboak','Vuelta a la calma':'Lasaitzea','Más filtros':'Iragazki gehiago','Limpiar filtros':'Garbitu iragazkiak','☆ Solo favoritos':'☆ Gogokoak soilik','★ Solo favoritos':'★ Gogokoak soilik','+ Subir ejercicio':'+ Ariketa gehitu','💾 Copia de seguridad':'💾 Segurtasun kopia','Guardar ejercicio':'Gorde ariketa','Cancelar':'Utzi','Guardar cambios':'Gorde aldaketak','Título':'Izenburua','Categoría':'Kategoria','Edad':'Adina','Duración (min)':'Iraupena (min)','Jugadores':'Jokalariak','Dificultad':'Zailtasuna','Material':'Materiala','Descripción / variantes':'Deskribapena / aldaerak','Enlace de vídeo (opcional)':'Bideoaren esteka (aukerazkoa)','Cualquier duración':'Edozein iraupen','Eliminar':'Ezabatu','Editar':'Editatu','Abrir':'Ireki','☆ Favorito':'☆ Gogokoa','★ Favorito':'★ Gogokoa','▶ Buscar en YouTube':'▶ Bilatu YouTuben','🎬 Vídeo relacionado':'🎬 Erlazionatutako bideoa','🎬 Mi vídeo':'🎬 Nire bideoa','🎞 Ver simulación':'🎞 Ikusi simulazioa','📄 Fuente':'📄 Iturria','🥅 Portería':'🥅 Atezaintza','Grupo':'Taldea','Añadir ejercicio':'Gehitu ariketa','Añadir a la sesión':'Gehitu saiora','Notas del entrenamiento':'Entrenamenduaren oharrak','Quitar':'Kendu','▶ Modo entrenamiento':'▶ Entrenamendu modua','Copiar sesión':'Kopiatu saioa','Guardar plantilla':'Gorde txantiloia','Aplicar al día':'Aplikatu egunean','Aplicar plantilla':'Aplikatu txantiloia','Guardar como plantilla':'Gorde txantiloi gisa','Repetir cada semana':'Errepikatu astero','No repetir':'Ez errepikatu','Copiar esta sesión al día':'Kopiatu saio hau egunera','✈':'✈','✋ Mover':'✋ Mugitu','➜ Flecha de carrera':'➜ Korrikaldi gezia','⇢ Flecha de pase':'⇢ Pase gezia','+ Atacante':'+ Erasotzailea','+ Defensor':'+ Defendatzailea','+ Portero':'+ Atezaina','+ Balón':'+ Baloia','+ Cono':'+ Konoa','Quitar seleccionado':'Kendu hautatua','Quitar última flecha':'Kendu azken gezia','Limpiar todo':'Garbitu dena','Explicación del ejercicio':'Ariketaren azalpena','Guardar en el ejercicio':'Gorde ariketan','✨ Generar con IA':'✨ Sortu AAz','Borrar pizarra guardada':'Ezabatu gordetako arbela','▶ Reproducir':'▶ Erreproduzitu','⏸ Pausa':'⏸ Pausa','+ Añadir paso':'+ Gehitu urratsa','Borrar paso':'Ezabatu urratsa','Lento':'Motela','Normal':'Normala','Rápido':'Azkarra','Pizarra táctica':'Arbel taktikoa','Media pista':'Pista erdia','Pista completa':'Pista osoa','Quitar último tiro':'Kendu azken jaurtiketa','Vaciar':'Hustu','Recomendar entrenamiento':'Gomendatu entrenamendua','Duración total (min)':'Iraupen osoa (min)','Objetivo':'Helburua','Nº de jugadores':'Jokalari kopurua','Material disponible':'Eskuragarri dagoen materiala','Guardar en el calendario':'Gorde egutegian','Asistencia':'Bertaratzea','Estadísticas':'Estatistikak','+ Equipo':'+ Taldea','Eliminar equipo':'Ezabatu taldea','Crear':'Sortu','Hoy':'Gaur','Todos vinieron':'Denak etorri dira','Limpiar':'Garbitu','Notas de la sesión':'Saioaren oharrak','Nombre o apodo':'Izena edo goitizena','Dorsal':'Dortsala','Posición':'Posizioa','Nota':'Oharra','+ Añadir jugador':'+ Gehitu jokalaria','Historial':'Historia','Asistencia por jugador':'Jokalarien bertaratzea','← Volver':'← Itzuli','Simulación':'Simulazioa','Vídeo':'Bideoa','Añadir al calendario':'Gehitu egutegira','✨ Regenerar con IA':'✨ Sortu berriro AAz','✏ Editar en la pizarra':'✏ Editatu arbelean','🥅 Pizarra de portería':'🥅 Atezain arbela','Generar copia':'Sortu kopia','Copiar':'Kopiatu','Restaurar desde el texto':'Berreskuratu testutik','🔍 Buscar por nombre, material o descripción…':'🔍 Bilatu izenez, materialez edo deskribapenez…','Anterior':'Aurrekoa'};
+function trT(n,eu){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName))return;if(n._o==null){if(!eu)return;n._o=n.nodeValue}var k=n._o.trim();n.nodeValue=eu&&EUM[k]?n._o.replace(k,EUM[k]):n._o}
+function trE(el,eu){['placeholder','title'].forEach(function(a){if(!el.hasAttribute||!el.hasAttribute(a))return;if(el['_o'+a]==null){if(!eu)return;el['_o'+a]=el.getAttribute(a)}var o=el['_o'+a];el.setAttribute(a,eu&&EUM[o]?EUM[o]:o)})}
+function trAll(root,eu){trE(root,eu);var w=document.createTreeWalker(root,5),n;while(n=w.nextNode()){n.nodeType==3?trT(n,eu):trE(n,eu)}}
+new MutationObserver(function(ms){if(S.lang!='eu')return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType==3)trT(n,true);else if(n.nodeType==1)trAll(n,true)})})}).observe(document.body,{childList:true,subtree:true});
+function euUI(){var n=S.ex.filter(function(e){return !(S.eu&&S.eu[e.id])}).length;$('#euB').classList.toggle('hide',S.lang!='eu'||!n);if(n)$('#euM').textContent=n+' ariketa itzuli gabe daude.'}
+function setLang(l){S.lang=l;save();var eu=l=='eu';trAll(document.body,eu);$('#lng').textContent=eu?'CAS':'EUS';document.documentElement.lang=eu?'eu':'es';euUI();drawList()}
+$('#lng').onclick=function(){setLang(S.lang=='eu'?'es':'eu')};
+$('#euGo').onclick=async function(){var sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;if(!sample){$('#euM').textContent='AA ez dago erabilgarri ikuspegi honetan.';return}
+S.eu=S.eu||{};var todo=S.ex.filter(function(e){return !S.eu[e.id]});
+for(var i=0;i<todo.length;i+=12){var b=todo.slice(i,i+12);$('#euM').textContent='Itzultzen… '+i+'/'+todo.length;
+try{var r=await sample.json(`Itzuli gaztelaniatik euskarara (euskara batua, hizkera argia entrenatzaileentzat) ariketa hauen izenburua (t), deskribapena (x) eta materiala (m). Mantendu zenbakiak eta neurriak. Erantzun JSON baliodun soilik: {"id":{"t":"","x":"","m":""}}.\n`+JSON.stringify(b.map(function(e){return{id:e.id,t:e.t,x:e.x,m:e.m}})));
+b.forEach(function(e){var o=r&&r[e.id];if(o&&o.t)S.eu[e.id]={t:String(o.t),x:String(o.x||''),m:String(o.m||'')}});save();drawList()}catch(er){$('#euM').textContent='Errorea. Saiatu berriro.';return}}
+euUI()};
+function bdSvg(P,pcs,arr,full,sel){var H=full?880:440,cnt={A:0,D:0,P:0};
+function hf(){return `<path class='ln' d='M80 10A120 120 0 0 0 320 10'/><path class='ln' stroke-dasharray='8 6' d='M20 10A180 180 0 0 0 380 10'/><rect x='170' y='0' width='60' height='12' fill='#fff' stroke='#e03131' stroke-width='2'/>`}
+var h=`<defs><marker id='mr' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#fff'/></marker><marker id='mp' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#ffd43b'/></marker></defs><rect class='court' x='1' y='1' width='398' height='${H-2}' rx='8'/>`+hf()+(full?`<g transform='translate(0 880) scale(1 -1)'>${hf()}</g><line class='ln' x1='0' y1='440' x2='400' y2='440'/><circle class='ln' cx='200' cy='440' r='50'/>`:`<line class='ln' x1='0' y1='438' x2='400' y2='438'/><path class='ln' d='M150 438A50 50 0 0 1 250 438'/>`);
+arr.forEach(function(a){var p=a.k=='pass';h+=`<line x1='${a.x1}' y1='${a.y1}' x2='${a.x2}' y2='${a.y2}' stroke='${p?'#ffd43b':'#fff'}' stroke-width='3' ${p?"stroke-dasharray='7 5'":''} marker-end='url(#${p?'mp':'mr'})'/>`});
+pcs.forEach(function(q,i){var p=P[i]||[200,300];h+=`<g class='pc' data-i='${i}' transform='translate(${p[0]} ${p[1]})'>`;
+if(i==sel)h+=`<circle r='21' fill='none' stroke='#fff' stroke-width='2' stroke-dasharray='4 3'/>`;
+if(q.t=='B')h+=`<circle r='8' fill='#ff922b' stroke='#fff' stroke-width='2'/>`;
+else if(q.t=='C')h+=`<polygon points='0,-11 10,8 -10,8' fill='#111' stroke='#fff'/>`;
+else{var n=++cnt[q.t],f=q.t=='A'?'#ffd43b':q.t=='D'?'#e03131':'#2f9e44';h+=`<circle r='15' fill='${f}' stroke='#111' stroke-width='2'/><text y='5' text-anchor='middle' font-size='14' font-weight='700' fill='${q.t=='A'?'#111':'#fff'}'>${q.t=='P'?'P':n}</text>`}
+h+=`</g>`});return h}
+function bdDraw(){var s=$('#bd');s.setAttribute('viewBox',BD.full?'0 0 400 880':'0 0 400 440');s.innerHTML=bdSvg(BD.pos||BD.fr[BD.k]||[],BD.pcs,BD.arr.concat(BD.tmp?[BD.tmp]:[]),BD.full,BD.sel);$('#kLbl').textContent='Paso '+(BD.k+1)+'/'+BD.fr.length}
+function svgPt(ev){var s=$('#bd'),p=s.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;var q=p.matrixTransform(s.getScreenCTM().inverse());return{x:cl(q.x,8,392),y:cl(q.y,10,BD.full?870:430)}}
+function bdSet(pcs,fr,arr,txt,full){BD.pcs=pcs;BD.fr=fr;BD.arr=arr||[];BD.k=0;BD.sel=-1;BD.pos=null;BD.full=!!full;$('#bdTxt').value=txt||''}
+function bdFullUI(){var b=$('#bdFull');b.classList.toggle('on',BD.full);b.textContent=BD.full?'Pista completa':'Media pista'}
+$('#bdFull').onclick=function(){BD.full=!BD.full;bdFullUI();bdDraw()};
+function simOf(e){var b=S.boards&&S.boards[e.id];if(b){var fr=b.fr||[b.pcs.map(function(q){return[q.x,q.y]})];return{pcs:b.pcs.map(function(q){return{t:q.t}}),fr:fr,full:!!b.full,txt:b.txt,arr:b.arr||[]}}var s=simFor(e);return{pcs:s.p.split('').map(function(t){return{t:t}}),fr:s.f.map(pr2),full:false,txt:e.x,arr:[],gen:1}}
+function bdLoad(id){bdStop();var e=exById(id);
+if(!e){bdSet([],[[]],[],'',false);bdMsg('Pizarra libre.')}else{var s=simOf(e);bdSet(s.pcs,JSON.parse(JSON.stringify(s.fr)),JSON.parse(JSON.stringify(s.arr)),s.txt,s.full);bdMsg(s.gen?'Simulación de ejemplo. Pulsa “✨ Generar con IA” para una a medida.':'Simulación guardada cargada.')}
+bdFullUI();bdDraw();if(BD.fr.length>1&&BD.pcs.length)bdPlay()}
+$('#bdSave').onclick=function(){var id=$('#bdEx').value;if(!id){bdMsg('Elige un ejercicio arriba para guardar la simulación en él.');return}
+S.boards=S.boards||{};S.boards[id]={pcs:BD.pcs.map(function(q){return{t:q.t}}),fr:JSON.parse(JSON.stringify(BD.fr)),arr:JSON.parse(JSON.stringify(BD.arr)),txt:$('#bdTxt').value,full:BD.full};save();bdFill();$('#bdEx').value=id;bdMsg('Simulación guardada en este ejercicio.')};
+async function aiSim(e){var sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;if(!sample)throw{code:'na'};
+var p=`Eres un entrenador experto de balonmano de iniciación (8-11 años) y diseñas animaciones para una pizarra táctica vista desde arriba. Campo de 40x20 m. Coordenadas: x de 0 a 100 (izquierda a derecha, centro=50). Si campo=media (media pista): y=0 es la línea de portería (portería en x=50) e y=100 el centro de la pista; la línea de 6 m está en y≈27 y la de 9 m en y≈41 (en el centro). Si campo=completa: y va de 0 a 200: y=0 portería de arriba, y=100 centro de la pista, y=200 portería de abajo. Usa campo=completa solo si el ejercicio se mueve por toda la pista (contraataques, salidas rápidas, relevos largos); si no, media.\nPiezas (t): A atacante o jugador, D defensor, P portero, B balón, C cono o aro. Orden: A, D, P, B, C. Máximo 16. Incluye TODAS las piezas que pide el ejercicio (número de jugadores, conos, balones si cada jugador tiene uno) y respeta su organización real (filas, parejas, círculos, esquinas), con al menos 8 unidades de separación.\nPasos: de 6 a 10, que cuenten el ejercicio completo en orden y con detalle (salidas, pases, desmarques, defensas que reaccionan, lanzamiento y rotación de puestos). En cada paso da [x,y] de TODAS las piezas en el mismo orden que la lista. Los movimientos entre pasos son cortos y naturales, sin saltos. El balón B está siempre en la posición de quien lo tiene, viaja de uno a otro en los pases y en un lanzamiento va a la portería. Los conos no se mueven.\nEjercicio: ${e.t}. Edad: ${e.a}. Material: ${e.m}. Jugadores: ${e.j||'-'}. Descripción: ${e.x}\n${LNG()}Responde SOLO con JSON válido: {"campo":"media","piezas":[{"t":"A"}],"pasos":[[[50,70]]],"explicacion":"explicación breve paso a paso para niños"}`;
+var r=await sample.json(p),full=r.campo=='completa',ok=['A','D','P','B','C'],idx=[],pcs=[];
+(r.piezas||[]).slice(0,16).forEach(function(q,i){if(ok.indexOf(q.t)>=0){idx.push(i);pcs.push({t:q.t})}});
+var YM=full?870:430,fr=(r.pasos||[]).slice(0,10).map(function(st){return idx.map(function(i){var a=(st||[])[i]||[50,70];return[cl(+a[0]*4,8,392),cl(+a[1]*4.4,14,YM)]})});
+if(!pcs.length||fr.length<2)throw{code:'empty'};return{pcs:pcs,fr:fr,full:full,txt:String(r.explicacion||e.x)}}
+$('#bdAI').onclick=async function(){var e=exById($('#bdEx').value);if(!e){bdMsg('Elige un ejercicio arriba para que la IA genere su simulación.');return}
+bdStop();bdMsg('Generando la simulación…');try{var r=await aiSim(e);bdSet(r.pcs,r.fr,[],r.txt,r.full);S.boards=S.boards||{};S.boards[e.id]={pcs:r.pcs,fr:JSON.parse(JSON.stringify(r.fr)),arr:[],txt:r.txt,full:r.full};save();bdFill();$('#bdEx').value=e.id;bdFullUI();bdDraw();bdPlay();bdMsg('Simulación generada y guardada. Puedes moverla y cambiarla.')}catch(er){bdMsg(er&&er.code=='not_granted'?'Has rechazado el permiso para usar la IA.':'No he podido generarla. Inténtalo de nuevo.')}};
+var DS={pcs:[],fr:[[]],k:0,pos:null,raf:0,full:false,id:null};
+function dsStop(){cancelAnimationFrame(DS.raf);DS.raf=0}
+function dsDraw(){var s=$('#bd2');if(!s)return;s.setAttribute('viewBox',DS.full?'0 0 400 880':'0 0 400 440');s.innerHTML=bdSvg(DS.pos||DS.fr[DS.k]||[],DS.pcs,[],DS.full,-1)}
+function dsPlay(){dsStop();if(DS.fr.length<2){dsDraw();return}var t0=performance.now();function st(t){if($('#dt').classList.contains('hide')){DS.raf=0;return}var n=DS.fr.length,sp=$('#dsSp'),dur=sp?+sp.value:1000,el=(t-t0)/dur,a=DS.k;
+if(a>=n-1){DS.pos=null;if(el>=.8){DS.k=0;t0=t}}else if(el>=1){DS.k=a+1;t0=t;DS.pos=null}else{var e2=ez(el);DS.pos=DS.fr[a].map(function(p,i){var q=DS.fr[a+1][i]||p;return[p[0]+(q[0]-p[0])*e2,p[1]+(q[1]-p[1])*e2]})}
+dsDraw();DS.raf=requestAnimationFrame(st)}DS.raf=requestAnimationFrame(st)}
+async function dsAI(e){var m=$('#dsM');m.textContent='Generando simulación a medida…';try{var r=await aiSim(e);S.boards=S.boards||{};S.boards[e.id]={pcs:r.pcs,fr:r.fr,arr:[],txt:r.txt,full:r.full};save();if(DS.id!=e.id)return;DS.pcs=r.pcs;DS.fr=r.fr;DS.full=r.full;DS.k=0;DS.pos=null;dsDraw();dsPlay();m.textContent='Simulación a medida generada.'}catch(er){m.textContent='Simulación de ejemplo (la IA no está disponible ahora).'}}
+function dtOpen(id){var e=exById(id);if(!e)return;DS.id=id;var T=Tt(e),m=(T.m||'').split(/[,;]/).map(function(x){return x.trim()}).filter(Boolean),yt='https://www.youtube.com/results?search_query='+encodeURIComponent('balonmano ejercicio '+e.t);
+$('#dt').classList.remove('hide');
+$('#dtB').innerHTML=`<div class='card' style='margin-bottom:12px'><h2 style='margin:0 0 6px'>${esc(T.t)}</h2><span class='tag ${LVC[e.n]||''}'>${e.n||''}</span><span class='tag'>${esc(e.c)}</span><span class='tag'>${e.a=='Ambas'?'Benjamín y alevín':esc(e.a)}</span><div class='mut'>⏱ ${e.d} min · 👥 ${esc(e.j||'-')}</div><p style='white-space:pre-wrap'>${esc(T.x)}</p></div><div class='card' style='margin-bottom:12px'><b>Material</b><div style='margin-top:6px'>${m.length?m.map(function(x){return `<span class='tag'>${esc(x)}</span>`}).join(''):`<span class='mut'>—</span>`}</div></div><div class='card' style='margin-bottom:12px'><b>Simulación</b><svg id='bd2' class='bdv' viewBox='0 0 400 440'></svg><div class='tb'><button class='pri' id='dsP'>⏸ Pausa</button><select id='dsSp' style='width:auto'><option value='1600'>Lento</option><option value='1000' selected>Normal</option><option value='600'>Rápido</option></select><button id='dsAIb'>✨ Regenerar con IA</button><button id='dsEd'>✏ Editar en la pizarra</button>${e.c=='Portería'?`<button id='dsGk'>🥅 Pizarra de portería</button>`:''}</div><p class='mut' id='dsM'></p></div><div class='card' style='margin-bottom:12px'><b>Vídeo</b><div style='margin-top:6px'><a class='lk' target='_blank' rel='noopener' href='${yt}'>▶ Buscar en YouTube</a>${VID[e.t]?`<a class='lk' target='_blank' rel='noopener' href='${VID[e.t]}'>🎬 Vídeo relacionado</a>`:''}${e.v?`<a class='lk' target='_blank' rel='noopener' href='${esc(e.v)}'>🎬 Mi vídeo</a>`:''}${e.src?`<a class='lk' target='_blank' rel='noopener' href='${esc(e.src)}'>📄 Fuente</a>`:''}</div></div><div class='card'><div class='row'><input type='date' id='dtD' value='${key(new Date())}' style='width:auto'><button class='pri' id='dtAdd'>Añadir al calendario</button><button id='dtEd'>Editar</button><button id='dtFv'>${e.fav?'★':'☆'} Favorito</button></div></div>`;
+var s=simOf(e);DS.pcs=s.pcs;DS.fr=s.fr;DS.full=s.full;DS.k=0;DS.pos=null;dsDraw();dsPlay();
+$('#dsP').onclick=function(){if(DS.raf){dsStop();this.textContent='▶ Reproducir'}else{dsPlay();this.textContent='⏸ Pausa'}};
+$('#dsAIb').onclick=function(){dsAI(e)};$('#dsEd').onclick=function(){dsStop();$('#dt').classList.add('hide');openBoard(id)};
+if($('#dsGk'))$('#dsGk').onclick=function(){dsStop();$('#dt').classList.add('hide');openGK(id)};
+$('#dtAdd').onclick=function(){var k=$('#dtD').value;if(!k)return;dayData(k).items.push(id);save();$('#msg').textContent='Añadido al '+fd(k)+'.'};
+$('#dtEd').onclick=function(){dsStop();$('#dt').classList.add('hide');tab(1);edOpen(id)};
+$('#dtFv').onclick=function(){e.fav=!e.fav;save();this.textContent=(e.fav?'★':'☆')+' Favorito';drawList()};
+if(s.gen)dsAI(e)}
+$('#dtX').onclick=function(){dsStop();$('#dt').classList.add('hide')};
+function zc(z){return[50+((z%3)+.5)*100,70+(Math.floor(z/3)+.5)*66.7]}
+function gkDraw(){var c=GK.cur||{},gx=c.gx==null?200:c.gx,gy=c.gy==null?190:c.gy,ga=c.ga||0,ex=c.ex==null?.2:c.ex,sy=c.sy||432,bx=c.bx==null?200:c.bx,by=c.by==null?sy-8:c.by,br=c.br||11,ar=30+26*ex,au=-10-30*ex,i,h;
+h=`<rect width='400' height='460' fill='#e9eef9'/><rect y='282' width='400' height='178' fill='#c98f4e'/><ellipse cx='200' cy='282' rx='240' ry='92' fill='none' stroke='#fff' stroke-width='3' opacity='.85'/><rect x='50' y='70' width='300' height='200' fill='#fff' fill-opacity='.4'/>`;
+for(i=1;i<12;i++)h+=`<line x1='${50+i*25}' y1='70' x2='${50+i*25}' y2='270' stroke='#9aa5bf'/>`;
+for(i=1;i<8;i++)h+=`<line x1='50' y1='${70+i*25}' x2='350' y2='${70+i*25}' stroke='#9aa5bf'/>`;
+for(i=0;i<9;i++){var z=zc(i);h+=`<rect x='${z[0]-50}' y='${z[1]-33}' width='100' height='66.7' fill='none' stroke='#e03131' stroke-opacity='.3' stroke-dasharray='4 4'/>`}
+h+=`<path d='M50 270V70H350V270' fill='none' stroke='#fff' stroke-width='10'/><path d='M50 270V70H350V270' fill='none' stroke='#e03131' stroke-width='10' stroke-dasharray='28 28'/>`;
+GK.sh.forEach(function(q,i){var p=zc(q.z);h+=`<circle cx='${p[0]}' cy='${p[1]}' r='15' fill='${q.s?'#2f9e44':'#e03131'}' fill-opacity='.85' stroke='#fff' stroke-width='2'/><text x='${p[0]}' y='${p[1]+5}' text-anchor='middle' font-weight='700' fill='#fff'>${i+1}</text>`});
+h+=`<g transform='translate(${gx} ${gy}) rotate(${ga})' stroke='#1b2a4a' stroke-width='3' stroke-linecap='round'><line x1='-9' y1='24' x2='${-14-8*ex}' y2='62' stroke-width='7'/><line x1='9' y1='24' x2='${14+8*ex}' y2='62' stroke-width='7'/><rect x='-17' y='-24' width='34' height='52' rx='10' fill='#2f9e44'/><line x1='-15' y1='-16' x2='${-ar}' y2='${au}' stroke-width='7'/><line x1='15' y1='-16' x2='${ar}' y2='${au}' stroke-width='7'/><circle cx='${-ar}' cy='${au}' r='6' fill='#f59f00'/><circle cx='${ar}' cy='${au}' r='6' fill='#f59f00'/><circle cy='-36' r='12' fill='#f1c27d'/></g>`;
+h+=`<g transform='translate(200 ${sy})' stroke='#1b2a4a' stroke-width='3'><rect x='-14' y='-22' width='28' height='42' rx='9' fill='#e03131'/><circle cy='-34' r='11' fill='#f1c27d'/></g>`;
+if(c.bx!=null)h+=`<line x1='200' y1='${sy-8}' x2='${bx}' y2='${by}' stroke='#fff' stroke-width='2' stroke-dasharray='3 6' opacity='.7'/>`;
+h+=`<circle cx='${bx}' cy='${by}' r='${br}' fill='#ff922b' stroke='#fff' stroke-width='2'/>`;
+if(c.sc)h+=`<text x='12' y='28' font-size='16' font-weight='700' fill='#17203b'>${c.sc}</text>`;
+if(c.txt)h+=`<text x='200' y='52' text-anchor='middle' font-size='32' font-weight='800' fill='#fff' stroke='#17203b' stroke-width='1.5'>${c.txt}</text>`;
+$('#gk').setAttribute('viewBox','0 0 400 460');$('#gk').style.background='none';$('#gk').innerHTML=h;
+$('#gkList').innerHTML=GK.sh.map(function(q,i){return `<button class='chip ${q.s?'on':''}' data-gs='${i}'>${i+1} · ${ZN[q.z]} · ${q.s?'Parada':'Gol'}</button>`}).join('');
+document.querySelectorAll('[data-gs]').forEach(function(b){b.onclick=function(){GK.sh[+b.dataset.gs].s^=1;gkDraw()}})}
+$('#gk').onclick=function(ev){if(GK.play)return;var p=this.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;var q=p.matrixTransform(this.getScreenCTM().inverse());if(q.x<50||q.x>350||q.y<70||q.y>270)return;GK.sh.push({z:Math.min(2,Math.floor((q.y-70)/66.7))*3+Math.min(2,Math.floor((q.x-50)/100)),s:1});gkDraw()};
+$('#gkPlay').onclick=function(){if(GK.play){gkStop();return}if(!GK.sh.length){$('#gkSc').textContent='Añade tiros tocando la portería.';return}
+GK.play=true;GK.last=-1;this.textContent='⏸ Pausa';var t0=performance.now(),D=2400,sc=[0,0];
+function st(t){if(!GK.play)return;var el=t-t0,i=Math.floor(el/D);
+if(i>=GK.sh.length){GK.play=false;GK.cur=null;$('#gkPlay').textContent='▶ Reproducir';$('#gkSc').textContent='Resultado: '+sc[0]+' paradas · '+sc[1]+' goles';gkDraw();return}
+var q=GK.sh[i];if(!q){gkStop();return}var f=(el-i*D)/D,tg=zc(q.z),col=q.z%3,gz=q.s?q.z:Math.floor(q.z/3)*3+(col==1?0:2-col),gt=zc(gz),cm=function(x){return Math.min(1,Math.max(0,x))},run=cm(f/.22),fl=cm((f-.26)/.4),gm=ez(cm((f-.3)/.32)),imp=f>.66;
+if(imp&&GK.last!=i){GK.last=i;sc[q.s?0:1]++}
+GK.cur={sy:432-30*run,gx:200+(gt[0]-200)*gm,gy:190+(gt[1]-170)*gm,ga:(gt[0]-200)*.42*gm,ex:.2+.8*gm,bx:f<.26?200:200+(tg[0]-200)*fl,by:f<.26?432-30*run-8:416+(tg[1]-416)*fl-Math.sin(fl*Math.PI)*70,br:f<.26?11:11-5*fl,txt:imp?(q.s?'¡Parada!':'¡Gol!'):'',sc:'Tiro '+(i+1)+'/'+GK.sh.length+' · '+sc[0]+' paradas · '+sc[1]+' goles'};
+gkDraw();GK.raf=requestAnimationFrame(st)}
+GK.raf=requestAnimationFrame(st)};
+var _l=S.lang||'es';if(_l=='eu')setLang('eu');
+
+window.addEventListener('storage',function(ev){if(ev.key!='hb7'||!ev.newValue)return;try{S=JSON.parse(ev.newValue);ensureSeeds();drawList();drawCal();if(!$('#v6').classList.contains('hide'))eqDraw()}catch(e){}});
+
+var DBH=null,wTimer=0,myTs=0,lastSeen=0;
+function dbSt(t){var s=$('#sy');if(s)s.textContent=t}
+function redrawAll(){drawList();drawCal();euUI();if(selDay)drawDay();if(!$('#v6').classList.contains('hide'))eqDraw()}
+function save(){S._ts=Date.now();try{localStorage.setItem('hb7',JSON.stringify(S));$('#msg').textContent=''}catch(e){if(!DBH)$('#msg').textContent='No se ha podido guardar en este navegador.'}clearTimeout(wTimer);if(DBH)wTimer=setTimeout(dbPush,1500)}
+function chunks(s){var a=[];for(var i=0;i<s.length;i+=70000)a.push(s.slice(i,i+70000));return a}
+async function dbPush(){if(!DBH)return;try{var cs=chunks(JSON.stringify(S)),ts=Date.now();myTs=ts;for(var i=0;i<cs.length;i++)await DBH.doc('state/c'+i).set({d:cs[i]});await DBH.doc('state/meta').set({n:cs.length,ts:ts});dbSt('Sincronizado ✓')}catch(e){dbSt('Sin sincronizar')}}
+async function dbRead(){var m=await DBH.doc('state/meta').get();if(!m.exists)return null;var n=m.data().n,s='';for(var i=0;i<n;i++){var c=await DBH.doc('state/c'+i).get();if(!c.exists)return null;s+=c.data().d}return{o:JSON.parse(s),ts:m.data().ts}}
+function mergeS(a,b){var o=JSON.parse(JSON.stringify(b));
+function un(k,key){o[k]=o[k]||[];(a[k]||[]).forEach(function(x){if(!o[k].some(function(y){return y[key]==x[key]}))o[k].push(x)})}
+un('ex','id');un('teams','id');un('pl','id');un('tpl','n');
+['plan','att','boards','gk','eu'].forEach(function(k){o[k]=o[k]||{};var l=a[k]||{};for(var x in l){if(!(x in o[k]))o[k][x]=l[x];else if(k=='att'&&l[x].r)for(var p in l[x].r)if(!(p in o[k][x].r))o[k][x].r[p]=l[x].r[p]}});
+o.lang=a.lang||o.lang;return o}
+(async function(){return;try{var db=null;if(!db){return}DBH=db;dbSt('Conectando…');
+var rd=await dbRead(),synced=false;try{synced=!!localStorage.getItem('hb7sync')}catch(e){}
+if(rd){S=synced?Object.assign(rd.o,{lang:S.lang}):mergeS(S,rd.o);lastSeen=rd.ts}
+S.ex=S.ex||[];S.plan=S.plan||{};ensureSeeds();try{localStorage.setItem('hb7sync','1');localStorage.setItem('hb7',JSON.stringify(S))}catch(e){}
+redrawAll();if(!rd||!synced)dbPush();else dbSt('Sincronizado ✓');
+db.doc('state/meta').onSnapshot(function(sn){if(!sn.exists)return;var ts=sn.data().ts;if(ts<=Math.max(myTs,lastSeen))return;lastSeen=ts;dbRead().then(function(r){if(r){S=Object.assign(r.o,{lang:S.lang});ensureSeeds();try{localStorage.setItem('hb7',JSON.stringify(S))}catch(e){}redrawAll();dbSt('Sincronizado ✓')}})},function(){dbSt('Sin sincronizar')})}catch(e){dbSt('Error de sincronización')}})();
+
+var UID=null,ME=null,ISADM=false,US=null,LIB=[],SUBS=[],REG=[],BLK=[];
+function PB(){return 'data/users/'+UID+'/'}
+function mergeLib(){S.ex=(S.ex||[]).filter(function(e){return !e.lib}).concat(LIB)}
+async function dbPush(){if(!DBH||!UID)return;try{var T=Object.assign({},S,{ex:S.ex.filter(function(e){return !e.lib})}),cs=chunks(JSON.stringify(T)),ts=Date.now();myTs=ts;for(var i=0;i<cs.length;i++)await DBH.doc(PB()+'c'+i).set({d:cs[i]});await DBH.doc(PB()+'meta').set({n:cs.length,ts:ts});dbSt('Sincronizado ✓')}catch(e){dbSt('Sin sincronizar')}}
+async function dbRead(base){base=base||PB();var m=await DBH.doc(base+'meta').get();if(!m.exists)return null;var n=m.data().n,s='';for(var i=0;i<n;i++){var c=await DBH.doc(base+'c'+i).get();if(!c.exists)return null;s+=c.data().d}return{o:JSON.parse(s),ts:m.data().ts}}
+function acBlocked(){document.body.innerHTML='<div style="padding:48px 20px;text-align:center;font-family:system-ui"><h2>Cuenta bloqueada</h2><p>El administrador ha bloqueado tu acceso. Contacta con él si crees que es un error.</p></div>'}
+async function shareEx(id){var e=exById(id);if(!e||e.lib||!DBH)return;var o={t:e.t,c:e.c,a:e.a,n:e.n||'Medio',d:e.d,j:e.j||'',m:e.m||'',x:e.x||'',v:e.v||'',by:UID,ts:Date.now()};try{if(ISADM){await DBH.doc('lib/'+UID+'_'+id).set(o);$('#msg').textContent='Publicado en la biblioteca común.'}else{await DBH.doc('sub/'+UID+'_'+id).set(o);$('#msg').textContent='Enviado al administrador para su revisión.'}}catch(er){$('#msg').textContent='No se ha podido enviar.'}}
+var _dtOpen=dtOpen;dtOpen=function(id){_dtOpen(id);var r=$('#dtFv'),e=exById(id);if(r&&DBH&&e&&!e.lib){var b=document.createElement('button');b.textContent='👥 Compartir con la comunidad';b.onclick=function(){shareEx(id)};r.parentNode.appendChild(b)}};
+async function acDraw(){if($('#ac').classList.contains('hide'))return;var ids=[UID].concat(REG,SUBS.map(function(s){return s.o.by})).filter(Boolean),ps={};try{if(US)ps=await US.profiles(ids)}catch(e){}
+function nm(i){return esc((ps[i]&&ps[i].name)||'Entrenador')}
+var h=`<div class='card' style='margin-bottom:12px'><b>${DBH?esc((ME&&ME.name)||'Mi cuenta'):'Sin cuenta conectada'}</b> <span class='tag'>${ISADM?'Administrador':'Entrenador'}</span><p class='mut' style='margin:6px 0 0'>${DBH?'Tus equipos, jugadores, asistencia y calendario son privados: solo los ves tú.':'Abre la página desde tu cuenta de Claude para iniciar sesión.'}</p></div>`;
+if(ISADM){h+=`<div class='card' style='margin-bottom:12px'><b>Ejercicios pendientes (${SUBS.length})</b>`+SUBS.map(function(s){return `<div class='pr2'><div class='pn'><b>${esc(s.o.t)}</b><span class='mut'>${esc(s.o.c)} · ${esc(s.o.n)} · ${nm(s.o.by)}</span></div><div><button class='sm pri' data-ap='${s.k}'>Aprobar</button> <button class='sm' data-rj='${s.k}'>Rechazar</button></div></div>`}).join('')+`</div>`;
+h+=`<div class='card' style='margin-bottom:12px'><b>Biblioteca común (${LIB.length})</b>`+LIB.map(function(e){return `<div class='pr2'><div class='pn'><b>${esc(e.t)}</b><span class='mut'>${esc(e.c)} · ${nm(e.by)}</span></div><button class='sm' data-lr='${e.id.slice(2)}'>Quitar</button></div>`}).join('')+`</div>`;
+h+=`<div class='card'><b>Entrenadores (${REG.filter(function(i){return i!=UID}).length})</b>`+REG.filter(function(i){return i!=UID}).map(function(i){var bl=BLK.indexOf(i)>=0;return `<div class='pr2'><div class='pn'><b>${nm(i)}</b><span class='mut'>${bl?'Bloqueado':'Activo'}</span></div><button class='sm' data-bk='${i}'>${bl?'Desbloquear':'Bloquear'}</button></div>`}).join('')+`<p class='mut' style='margin-bottom:0'>Para invitar a un entrenador o retirarle el acceso del todo, usa el botón Compartir de la página.</p></div>`}
+$('#acB').innerHTML=h}
+$('#acB').onclick=async function(ev){var b=ev.target.closest('button');if(!b||!DBH)return;var d=b.dataset;try{
+if(d.ap){var s=SUBS.filter(function(x){return x.k==d.ap})[0];if(s){await DBH.doc('lib/'+d.ap).set(s.o);await DBH.doc('sub/'+d.ap).delete()}}
+else if(d.rj)await DBH.doc('sub/'+d.rj).delete();
+else if(d.lr)await DBH.doc('lib/'+d.lr).delete();
+else if(d.bk){var l=BLK.slice(),i=l.indexOf(d.bk);if(i>=0)l.splice(i,1);else l.push(d.bk);await DBH.doc('admin/blocked').set({ids:l})}
+}catch(er){$('#msg').textContent='No se ha podido completar la acción.'}};
+$('#acBtn').onclick=function(){$('#ac').classList.remove('hide');acDraw()};$('#acX').onclick=function(){$('#ac').classList.add('hide')};
+(async function(){try{var u=window.claude&&window.claude.use;var db=u?await window.claude.use('db'):null,us=u?await window.claude.use('user'):null;
+if(!db||!us){dbSt('Solo en este navegador');return}
+var me=await us.me();if(!me||!me.id){dbSt('Solo en este navegador');return}
+DBH=db;US=us;ME=me;UID=me.id;ISADM=!!me.isOwner;dbSt('Conectando…');
+var bl=await db.doc('admin/blocked').get();BLK=bl.exists?(bl.data().ids||[]):[];
+if(BLK.indexOf(UID)>=0&&!ISADM){acBlocked();return}
+db.doc('reg/'+UID).set({ts:Date.now()}).catch(function(){});
+var ow=null,synced=false;try{ow=localStorage.getItem('hb7u');synced=!!localStorage.getItem('hb7sync_'+UID)}catch(e){}
+if((ow&&ow!=UID)||(!ow&&!ISADM)){S={ex:[],plan:{},lang:S.lang};synced=false}
+var rd=await dbRead();if(!rd&&ISADM){try{rd=await dbRead('state/')}catch(e){}}
+if(rd){S=synced?Object.assign(rd.o,{lang:S.lang}):mergeS(S,rd.o);lastSeen=rd.ts}
+S.ex=S.ex||[];S.plan=S.plan||{};ensureSeeds();try{localStorage.setItem('hb7u',UID);localStorage.setItem('hb7sync_'+UID,'1');localStorage.setItem('hb7',JSON.stringify(S))}catch(e){}
+mergeLib();redrawAll();if(!rd||!synced)dbPush();else dbSt('Sincronizado ✓');
+db.doc(PB()+'meta').onSnapshot(function(sn){if(!sn.exists)return;var ts=sn.data().ts;if(ts<=Math.max(myTs,lastSeen))return;lastSeen=ts;dbRead().then(function(r){if(r){S=Object.assign(r.o,{lang:S.lang});ensureSeeds();mergeLib();try{localStorage.setItem('hb7',JSON.stringify(S))}catch(e){}redrawAll();dbSt('Sincronizado ✓')}})},function(){dbSt('Sin sincronizar')});
+db.collection('lib').onSnapshot(function(qs){LIB=qs.docs.map(function(d){var o=d.data();o.id='l_'+d.id;o.lib=1;o.img='';return o});mergeLib();drawList();acDraw()},function(){});
+db.doc('admin/blocked').onSnapshot(function(sn){BLK=sn.exists?(sn.data().ids||[]):[];if(BLK.indexOf(UID)>=0&&!ISADM)acBlocked();else acDraw()},function(){});
+if(ISADM){db.collection('sub').onSnapshot(function(qs){SUBS=qs.docs.map(function(d){return{k:d.id,o:d.data()}});acDraw()},function(){});db.collection('reg').onSnapshot(function(qs){REG=qs.docs.map(function(d){return d.id});acDraw()},function(){})}
+}catch(e){dbSt('Error de sincronización')}})();
+
+var NX=null;
+function ipos(fr,pcs,a,u){var n=fr.length,f0=fr[Math.max(0,a-1)],f1=fr[a],f2=fr[Math.min(n-1,a+1)],f3=fr[Math.min(n-1,a+2)];
+return f1.map(function(p,i){var t=pcs[i]&&pcs[i].t;if(t=='B'||t=='C'){var e=ez(u),q=f2[i];return[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e]}
+var x=[],j;for(j=0;j<2;j++){var p0=f0[i][j],p1=p[j],p2=f2[i][j],p3=f3[i][j];x.push(.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u))}return x})}
+var _bdSvg=bdSvg;bdSvg=function(P,pcs,arr,full,sel){var h=_bdSvg(P,pcs,arr,full,sel),tr='';
+if(NX)pcs.forEach(function(q,i){if(q.t!='B'&&q.t!='C'&&NX[i]&&P[i]&&Math.hypot(NX[i][0]-P[i][0],NX[i][1]-P[i][1])>25)tr+="<line x1='"+P[i][0]+"' y1='"+P[i][1]+"' x2='"+NX[i][0]+"' y2='"+NX[i][1]+"' stroke='#fff' stroke-opacity='.5' stroke-width='2' stroke-dasharray='2 5'/>"});
+return h.replace("<g class='pc'",tr+"<g class='pc'")};
+function bdDraw(){var s=$('#bd');s.setAttribute('viewBox',BD.full?'0 0 400 880':'0 0 400 440');NX=BD.fr.length>1?BD.fr[Math.min(BD.k+1,BD.fr.length-1)]:null;s.innerHTML=bdSvg(BD.pos||BD.fr[BD.k]||[],BD.pcs,BD.arr.concat(BD.tmp?[BD.tmp]:[]),BD.full,BD.sel);NX=null;$('#kLbl').textContent='Paso '+(BD.k+1)+'/'+BD.fr.length}
+function dsDraw(){var s=$('#bd2');if(!s)return;s.setAttribute('viewBox',DS.full?'0 0 400 880':'0 0 400 440');NX=DS.fr.length>1?DS.fr[Math.min(DS.k+1,DS.fr.length-1)]:null;s.innerHTML=bdSvg(DS.pos||DS.fr[DS.k]||[],DS.pcs,[],DS.full,-1);NX=null}
+function bdPlay(){if(BD.fr.length<2||!BD.pcs.length){bdMsg('A\u00f1ade al menos 2 pasos con fichas para poder reproducir.');return}
+BD.playing=true;$('#kPlay').textContent='\u23f8 Pausa';var t0=performance.now();
+function step(t){if(!BD.playing)return;var n=BD.fr.length,dur=+$('#kSpd').value,el=(t-t0)/dur,a=BD.k;
+if(a>=n-1){BD.pos=null;if(el>=.8){BD.k=0;t0=t}}else if(el>=1){BD.k=a+1;t0=t;BD.pos=null}else BD.pos=ipos(BD.fr,BD.pcs,a,el);
+bdDraw();BD.raf=requestAnimationFrame(step)}
+BD.raf=requestAnimationFrame(step)}
+function dsPlay(){dsStop();if(DS.fr.length<2){dsDraw();return}var t0=performance.now();function st(t){if($('#dt').classList.contains('hide')){DS.raf=0;return}var n=DS.fr.length,sp=$('#dsSp'),dur=sp?+sp.value:1000,el=(t-t0)/dur,a=DS.k;
+if(a>=n-1){DS.pos=null;if(el>=.8){DS.k=0;t0=t}}else if(el>=1){DS.k=a+1;t0=t;DS.pos=null}else DS.pos=ipos(DS.fr,DS.pcs,a,el);
+dsDraw();DS.raf=requestAnimationFrame(st)}DS.raf=requestAnimationFrame(st)}
+function SIM(pc,N){var P=[],fr=[],k,i,j,it;
+pc.forEach(function(q){if(q[0]=='B'){P.push(null);return}var a=[];for(k=0;k<N;k++){var m=Math.min(k,q[1].length/2-1);a.push([q[1][2*m],q[1][2*m+1]])}P.push(a)});
+for(k=0;k<N;k++)for(it=0;it<4;it++)for(i=0;i<pc.length;i++)for(j=i+1;j<pc.length;j++){var ta=pc[i][0],tb=pc[j][0];if(ta=='B'||tb=='B'||ta=='C'||tb=='C')continue;var dx=P[j][k][0]-P[i][k][0],dy=P[j][k][1]-P[i][k][1],d=Math.hypot(dx,dy);if(d<24){if(d<1){dx=1;dy=0;d=1}var mm=(24-d)/2,ux=dx/d,uy=dy/d;P[i][k]=[P[i][k][0]-ux*mm,P[i][k][1]-uy*mm];P[j][k]=[P[j][k][0]+ux*mm,P[j][k][1]+uy*mm]}}
+for(k=0;k<N;k++){var r=[];pc.forEach(function(q,i){if(q[0]=='B'){var h=q[1][Math.min(k,q[1].length-1)],c=typeof h=='number'?[P[h][k][0]+11,P[h][k][1]+9]:h;r.push(c[0],c[1])}else r.push(cl(P[i][k][0],8,392),cl(P[i][k][1],12,430))});fr.push(r)}
+return{p:pc.map(function(q){return q[0]}).join(''),f:fr}}
+function pW1(n){n=n||6;var N=10,pc=[],i;
+for(i=0;i<n;i++)pc.push(['A',path(N,function(k){var an=(i*360/n+(i%2?-1:1)*k*28)*Math.PI/180,R=70+(i%3)*28;return[200+R*Math.cos(an),255+R*.85*Math.sin(an)]})]);
+var q=pc[0][1];pc.push(['D',path(N,function(k){var j=Math.max(0,k-1);return[q[2*j]+16,q[2*j+1]+12]})]);
+for(i=0;i<n;i++)pc.push(['B',[i]]);return SIM(pc,N)}
+function pC1(n){n=n||8;var N=10,pc=[],hb=[],i;
+for(i=0;i<n;i++)pc.push(['A',path(N,function(k){var an=i*6.283/n-1.57,R=95+6*Math.sin(k*.7+i);return[200+R*Math.cos(an),290+R*.9*Math.sin(an)]})]);
+for(i=0;i<N;i++)hb.push(i%n);pc.push(['B',hb]);return SIM(pc,N)}
+function pJ2(m){m=m||3;var N=4*m,pc=[],i,t;
+function pf(x0,i){return path(N,function(k){var u=k-4*i,q=[x0,385-i*18];return u<0||u>3?q:u<3?L(q,[x0,200],u/2):L([x0,200],q,.6)})}
+for(i=0;i<m;i++)pc.push(['A',pf(100,i)]);for(i=0;i<m;i++)pc.push(['D',pf(300,i)]);
+pc.push(['C',[100,200]]);pc.push(['C',[300,200]]);var b1=[],b2=[];for(i=0;i<N;i++){b1.push(Math.floor(i/4));b2.push(m+Math.floor(i/4))}
+pc.push(['B',b1]);pc.push(['B',b2]);return SIM(pc,N)}
+function pP3(n){n=n||4;var N=n*2+1,pc=[],i,b1=[],b2=[];
+for(i=0;i<n;i++)pc.push(['A',path(N,function(k){var an=i*6.283/n-1.57;return[200+95*Math.cos(an)+(k%2?5:-5),300+85*Math.sin(an)+(k%2?-4:4)]})]);
+for(i=0;i<N;i++){b1.push(i%n);b2.push((i+Math.floor(n/2))%n)}pc.push(['B',b1]);pc.push(['B',b2]);return SIM(pc,N)}
+function pG1(){var N=17,S=[[85,150],[150,190],[250,190],[315,150]],X=[170,232,176,228,200,168,236,206],pc=[],hb=[],i,k;
+for(i=0;i<4;i++)pc.push(['A',path(N,function(k){var m=Math.floor(k/2),on=m%4==i&&k%2==0&&k<16,s=S[i];return on?[s[0]+(200-s[0])*.14,s[1]-16]:s})]);
+pc.push(['P',path(N,function(k){var m=Math.floor(k/2)%8;return k%2&&k<16?[200+(X[m]-200)*.8,m%2?30:24]:[200,24]})]);
+pc.push(['C',[200,130]]);
+for(k=0;k<N;k++){var m=Math.floor(k/2)%8;hb.push(k<16&&k%2?[X[m],10]:(k<16?m%4:0))}pc.push(['B',hb]);return SIM(pc,N)}
+function decor(s,t){if(/cono|aro|obst|rombo|zigzag|slalom|pasillo/.test(t)&&s.p.indexOf('C')<0){var cs=[[80,250],[320,250],[80,380],[320,380]];s.p+='CCCC';s.f.forEach(function(r){cs.forEach(function(c){r.push(c[0],c[1])})})}return s}
+var _sf=simFor;simFor=function(e){var t=(e.t+' '+e.x).toLowerCase(),c=e.c,m=(e.j||'').match(/(\d+)\D+(\d+)/),n=m?Math.round((+m[1]+ +m[2])/2):/todo/i.test(e.j||'')?10:8,s=null;n=Math.max(4,Math.min(10,n));
+if(c=='Calentamiento'&&!/slalom|zigzag|conos|obst|circuito|aros|rombo|carrera/.test(t))s=pW1(Math.min(n,8));
+else if(c=='Vuelta a la calma'||/estiramiento|respiraci/.test(t))s=pC1(Math.min(n,10));
+else if(/relevo/.test(t)&&c!='Porter\u00eda')s=pJ2(Math.max(3,Math.min(5,Math.round(n/2))));
+else if(c=='Pase y recepci\u00f3n'&&/cuadrado|c\u00edrculo|circulo|rotando/.test(t))s=pP3(Math.max(4,Math.min(8,n)));
+else if(c=='Porter\u00eda')s=pG1();
+else if(!/\d contra \d/.test(t)&&c=='Juegos y relevos')s=pP4(Math.max(3,Math.min(6,Math.round(n*.45))),Math.max(1,Math.min(3,Math.round(n*.2))));
+else if(!/\d contra \d/.test(t)&&c=='Ataque'){var aa=Math.max(2,Math.min(5,Math.round(n/3)));s=pA1(aa,Math.max(1,aa-1))}
+if(!s)s=_sf(e);return decor(s,t)};
+(function(){var c=$('#v4 .card'),tbs=[].slice.call(c.querySelectorAll(':scope > .tb')),dt=document.createElement('details'),pl=$('#kPlay').parentNode,hint=pl.nextElementSibling;dt.className='mf';dt.innerHTML='<summary>Herramientas de edici\u00f3n</summary>';
+for(var i=0;i<3;i++)dt.appendChild(tbs[i]);c.insertBefore($('#bd'),c.children[1]);hint.parentNode.insertBefore(dt,hint.nextSibling);if(innerWidth>700)dt.open=true})();
+
+function pA1(a,d){a=Math.max(1,Math.min(5,a));d=Math.max(0,Math.min(4,d));
+var S=[[60,110],[110,170],[200,195],[290,170],[340,110]],ix={1:[2],2:[1,3],3:[1,2,3],4:[0,1,3,4],5:[0,1,2,3,4]}[a],N=11,m=Math.floor(a/2),pc=[],hb=[],i,k;
+for(k=0;k<N;k++)hb.push(k<8?k%a:k<10?m:[208,10]);
+function ap(i,k){var s=S[ix[i]];if(i==m&&k>=8)return k==8?[(s[0]+200)/2,(s[1]+120)/2]:[200,k==9?105:100];return k<2?L([s[0],s[1]+55],s,k/2):s}
+for(i=0;i<a;i++)pc.push(['A',path(N,function(k){return ap(i,k)})]);
+for(i=0;i<d;i++)pc.push(['D',path(N,function(k){var kk=Math.min(k,9),h1=ap(hb[kk],k)[0],h0=ap(hb[Math.max(0,kk-1)],k)[0],hx=(h1+h0)/2;return[200+(hx-200)*.5+(i-(d-1)/2)*50+(k%2?5:-5),140+(k>=9?18:0)]})]);
+pc.push(['P',path(N,function(k){return[k>=10?190:200,k>=10?26:24]})]);pc.push(['B',hb]);return SIM(pc,N)}
+function pP4(a,d){a=Math.max(2,Math.min(6,a));d=Math.max(0,Math.min(3,d));var N=10,pc=[],hb=[],i,k;
+for(k=0;k<N;k++)hb.push(k%a);
+for(i=0;i<a;i++){var an=i/a*6.283-1.57;pc.push(['A',path(N,function(k){return[200+95*Math.cos(an)+(k%2?4:-4),300+85*Math.sin(an)]})])}
+for(i=0;i<d;i++)pc.push(['D',path(N,function(k){var h=hb[k]/a*6.283-1.57+i*2.1+.3;return[200+50*Math.cos(h),300+45*Math.sin(h)]})]);
+pc.push(['B',hb]);return SIM(pc,N)}
+function pTagP(n,d){var N=12,pc=[],hb=[],i,k;for(k=0;k<N;k++)hb.push(k%n);
+for(i=0;i<n;i++){var an=i*6.283/n;pc.push(['A',path(N,function(k){return[200+100*Math.cos(an+k*.12),290+90*Math.sin(an+k*.12)]})])}
+for(i=0;i<d;i++)pc.push(['D',path(N,function(k){var a=hb[k]*6.283/n+k*.12+i*1.6;return[200+58*Math.cos(a),290+52*Math.sin(a)]})]);
+pc.push(['B',hb]);return SIM(pc,N)}
+function pMir(k,lane){var N=12,pc=[],xs=[],i;for(i=0;i<k;i++)xs.push(k==1?200:80+i*240/(k-1));
+xs.forEach(function(cx,i){pc.push(['A',path(N,function(t){return lane?[cx+14*Math.sin(t*.8+i),330-Math.min(t,8)*16]:[cx+45*Math.sin(t*.9+i),330]})])});
+xs.forEach(function(cx,i){pc.push(['D',path(N,function(t){return lane?[cx+28*Math.sin(t*1.1+i),300-Math.min(t,8)*14]:[cx+43*Math.sin((t-1)*.9+i),290]})])});
+if(lane)xs.forEach(function(cx){[[-45,350],[45,350],[-45,200],[45,200]].forEach(function(o){pc.push(['C',[cx+o[0],o[1]]])})});
+xs.forEach(function(c,i){pc.push(['B',[i]])});return SIM(pc,N)}
+function pSig(n,seq,ball){var N=seq.length+1,pc=[],i,h=Math.ceil(n/2);
+for(i=0;i<n;i++){var bx=60+(i%h)*(280/Math.max(1,h-1)),by=i<h?330:395;pc.push(['A',path(N,function(k){var x=bx,y=by;for(var m=0;m<k;m++){var c=seq[m];if(c=='f')y-=60;else if(c=='b')y+=60;else if(c=='l')x-=50;else if(c=='r')x+=50;else if(c=='j')y+=m%2?8:-8}return[cl(x,20,380),cl(y,150,420)]})])}
+if(ball)for(i=0;i<n;i++)pc.push(['B',[i]]);return SIM(pc,N)}
+function pSlal(nc,end){var N=nc+7,pc=[],cy=[],dy=Math.max(26,Math.floor(150/nc)),i,a1=[130,410],ty,t;
+for(i=0;i<nc;i++)cy.push(350-i*dy);ty=cy[nc-1]-34;t=nc+1;
+for(i=0;i<nc;i++)a1.push(130+(i%2?-30:30),cy[i]);a1.push(130,ty);
+if(end=='shot')a1.push(160,ty-34,185,ty-60);else if(end=='none')a1.push(150,ty+60,150,ty+120,110,400);
+pc.push(['A',a1]);
+if(end=='pass'){var a2=[];for(i=0;i<=t;i++)a2.push(270,ty+5);a2.push(262,ty+55,250,ty+120);pc.push(['A',a2])}
+pc.push(['A',[100,425,100,425,100,425,100,425,100,425,100,425,100,425,100,425,115,418,130,410]]);
+cy.forEach(function(y){pc.push(['C',[130,y]])});if(end=='shot')pc.push(['P',[200,24]]);
+var bh=[];for(i=0;i<N;i++)bh.push(end=='shot'&&i>=nc+4?[196,10]:(end=='pass'&&i>t?1:0));pc.push(['B',bh]);return SIM(pc,N)}
+function pPair(k,d,o){o=o||'';var N=10,pc=[],cn=[],i,y0=function(t){return o.indexOf('w')>=0?390-t*22:310};
+for(i=0;i<k;i++){var cx=k==1?200:110+i*180/(k-1);[0,1].forEach(function(s){pc.push(['A',path(N,function(t){var sg=o.indexOf('s')>=0?(t<4?1:t==4?.4:t==5?-.4:-1):1;return[cx+(s?1:-1)*sg*d/2+(o.indexOf('f')>=0?(t%2?10:-10):0),y0(t)+(t%2?3:-3)]})])});if(o.indexOf('h')>=0)cn.push(cx)}
+cn.forEach(function(x){pc.push(['C',[x,310]])});
+if(o.indexOf('n')<0)for(i=0;i<k;i++){var a=[];for(var t=0;t<N;t++)a.push(i*2+(t%2));pc.push(['B',a])}return SIM(pc,N)}
+function pWall(n,kind){var N=8,pc=[],xs=[],i;for(i=0;i<n;i++)xs.push(n==1?200:70+i*260/(n-1));
+xs.forEach(function(x){pc.push(['A',path(N,function(t){return[x,190+(t%2?-8:0)]})])});
+var cn=kind=='n'?5:3;for(i=0;i<cn;i++)pc.push(['C',[90+i*(220/(cn-1)),22]]);
+xs.forEach(function(x,i){var b=[];for(var t=0;t<N;t++)b.push(t%2?[x,26]:i);pc.push(['B',b])});return SIM(pc,N)}
+function pShoot(kd,opp){var ZZ={c9:[[160,190],[200,176],[240,190]],cl:[[150,170],[200,165],[250,170]],mix:[[60,100],[130,170],[200,190],[270,170],[340,100]],pen:[[200,154],[200,154],[200,154]],susp:[[170,150],[230,150],[200,160]],sit:[[150,100],[200,100],[250,100]],ext:[[55,55],[345,55],[60,80]],cr:[[120,175],[280,175],[160,190],[240,190]],f1:[[170,170],[230,170],[200,178]],tgt:[[200,150],[130,165],[270,165]],trio:[[110,180],[200,180],[290,180]]},
+Z=ZZ[kd]||ZZ.c9,n=Z.length,N=4*n,pc=[],hb=[],Tg=[[235,10],[165,10],[225,12],[175,12],[200,9]],i,k;
+for(i=0;i<n;i++)pc.push(['A',path(N,function(k){var t=k-4*i,s=Z[i],q=[s[0]+(s[0]<200?-30:30),Math.min(400,s[1]+120)];return t<0?q:t<=3?L(q,s,(t+1)/4):L(s,[s[0]<200?60:340,420],Math.min(1,(t-3)/3))})]);
+pc.push(['P',path(N,function(k){var j=Math.floor(k/4);return k%4==3?[200+(Tg[j%5][0]-200)*(j%2?.8:-.5),25]:[200,24]})]);
+if(opp)pc.push(['D',path(N,function(k){return[200+(k%2?14:-14),140]})]);
+for(k=0;k<N;k++){var j=Math.floor(k/4);hb.push(k%4==3?Tg[j%5]:j)}pc.push(['B',hb]);return SIM(pc,N)}
+function shotsGK(S,X,two){var N=17,pc=[],hb=[],hb2=[],n=S.length,k,i;
+for(i=0;i<n;i++)pc.push(['A',path(N,function(k){var m=Math.floor(k/2),on=(two||m%n==i)&&k%2==0&&k<16,s=S[i];return on?[s[0]+(200-s[0])*.14,s[1]-16]:s})]);
+pc.push(['P',path(N,function(k){var m=Math.floor(k/2)%X.length;return k%2&&k<16?[200+(X[m]-200)*.8,m%2?30:24]:[200,24]})]);
+for(k=0;k<N;k++){var m=Math.floor(k/2)%X.length;hb.push(k<16&&k%2?[X[m],10]:(k<16?(two?0:m%n):0));hb2.push(k<16&&k%2?[400-X[m],10]:1)}
+pc.push(['B',hb]);if(two)pc.push(['B',hb2]);return SIM(pc,N)}
+function pGK(kind){var N=12,pc=[];
+if(kind=='base'){pc.push(['C',[130,34]]);pc.push(['C',[270,34]]);pc.push(['P',path(N,function(k){return[200+62*Math.sin(k),26]})]);pc.push(['A',[200,140]]);pc.push(['B',[3]]);return SIM(pc,N)}
+if(kind=='out'){pc.push(['A',[200,360,200,320,200,280,200,240,200,200,198,170]]);pc.push(['P',[200,24,200,24,200,24,200,40,200,70,200,95,206,80,215,60]]);pc.push(['B',[0,0,0,0,0,0,[208,12]]]);return SIM(pc,N)}
+if(kind=='pass'){pc.push(['A',[200,190,200,170]]);pc.push(['P',[200,24]]);pc.push(['A',[340,260,340,260,330,230,310,200,300,170]]);pc.push(['B',[0,[205,22],1,2,2,2,2,2,2,2,2,2]]);return SIM(pc,N)}
+if(kind=='ladder'){[140,170,200,230,260].forEach(function(x){pc.push(['C',[x,52]])});pc.push(['P',[140,52,170,52,200,52,230,52,260,52,230,28,200,24]]);pc.push(['A',[200,180]]);pc.push(['B',[6,6,6,6,6,6,[170,10]]]);return SIM(pc,N)}
+var K={refl:[[[110,170],[200,195],[290,170]],[165,235,175,225,200,170]],low:[[[150,185],[250,185]],[158,242,166,234,150,250]],high:[[[150,170],[250,170]],[190,210,185,215,200,195]],two:[[[120,170],[280,170]],[170,225,180,215,200,172],1],three:[[[100,170],[200,190],[300,170]],[170,232,200,168,230,205]],wing:[[[45,60],[355,60]],[225,175,230,170,228,172]],side:[[[110,150],[290,150]],[150,250,155,245,148,252]],cloth:[[[200,150]],[185,215,190,210,200,195]]}[kind]||null;
+return K?shotsGK(K[0],K[1],K[2]):pG1()}
+function pCorn(){var N=10,pc=[],C=[[80,250],[320,250],[320,400],[80,400]],i;
+for(i=0;i<8;i++)pc.push(['A',path(N,function(k){var p=Math.floor(k/3),st=i%2?1:3,a=(i%4+p*st)%4,b=(a+st)%4,q=L(C[a],C[b],(k%3)/3);return[q[0]+(i<4?-12:12),q[1]]})]);
+pc.push(['D',path(N,function(k){return[200+60*Math.sin(k),325+40*Math.cos(k*.8)]})]);C.forEach(function(c){pc.push(['C',c])});return SIM(pc,N)}
+function pBox(){var N=10,pc=[],hb=[],i;for(i=0;i<6;i++){var an=i*1.047;pc.push(['A',path(N,function(k){return[200+110*Math.cos(an+k*.05),290+100*Math.sin(an+k*.05)]})])}
+for(i=0;i<3;i++)pc.push(['D',path(N,function(k){var a=i*2.1+k*.7;return[200+48*Math.cos(a),290+44*Math.sin(a)]})]);
+pc.push(['C',[200,290]]);for(i=0;i<N;i++)hb.push(i<9?(i*5)%6:[200,290]);pc.push(['B',hb]);return SIM(pc,N)}
+function pCap(){var N=10,pc=[],i;for(i=0;i<5;i++){var an=i*1.256;pc.push(['A',path(N,function(k){return[200+105*Math.cos(an+k*.04),300+90*Math.sin(an+k*.04)]})])}
+pc.push(['A',[200,150]]);for(i=0;i<3;i++)pc.push(['D',path(N,function(k){var a=i*2.1+k*.6;return[200+65*Math.cos(a),270+50*Math.sin(a)]})]);
+pc.push(['C',[200,150]]);pc.push(['B',[0,1,2,3,4,0,1,5,5,5]]);return SIM(pc,N)}
+function pPris(){var N=10,pc=[],i,ax=function(i){return 90+i*73};
+for(i=0;i<4;i++)pc.push(['A',i==2?[ax(i),250,ax(i),250,ax(i),250,ax(i),250,ax(i),250,ax(i)-60,150,30,150]:[ax(i),250+(i%2?6:0)]]);
+for(i=0;i<4;i++)pc.push(['D',i==1?[ax(i),350,ax(i),350,ax(i),350,260,390,370,425]:[ax(i),350+(i%2?0:6)]]);
+pc.push(['C',[40,296]]);pc.push(['C',[360,296]]);pc.push(['B',[1,5,6,6,2,3,4,4,0,0]]);return SIM(pc,N)}
+function pFour(){var s=pP4(3,3),cs=[[60,170],[340,170],[60,410],[340,410]];s.p+='CCCC';s.f.forEach(function(r){cs.forEach(function(c){r.push(c[0],c[1])})});return s}
+var SPEC={s0:()=>pW1(8),s1:()=>pP5(),s2:()=>pPair(3,150,'f'),s3:()=>pShoot('c9',0),s4:()=>pShoot('susp',1),s5:()=>pGK('refl'),s6:()=>pD1(),s7:()=>pA1(3,3),s8:()=>pJ2(4),s9:()=>pC1(10),
+n0:()=>pMir(3,0),n1:()=>pSlal(6,'none'),n2:()=>pSig(6,'ljrjlj',1),n3:()=>pPair(3,120,'h'),n4:()=>pP3(4),n5:()=>pP4(3,1),n6:()=>pPair(2,140,'sf'),n7:()=>pP4(4,2),n8:()=>pWall(4,'t'),n9:()=>pShoot('sit',0),n10:()=>pShoot('tgt',0),n11:()=>pShoot('cl',0),n12:()=>pShoot('f1',1),n13:()=>pL3(),n14:()=>pGK('base'),n15:()=>pGK('low'),n16:()=>pGK('out'),n17:()=>pMir(3,0),n18:()=>pP4(2,1),n19:()=>pA1(2,2),n20:()=>pFour(),n21:()=>pA1(2,1),n22:()=>pA1(3,2),n23:()=>pCap(),n24:()=>pJ2(4),n25:()=>pPair(4,50,'n'),n26:()=>pC1(10),
+m0:()=>pW1(8),m1:()=>pSig(10,'ffbbjjffbb',1),m2:()=>pSlal(5,'none'),m3:()=>pP1(),m4:()=>pWall(3,'p'),m5:()=>pPair(3,130,''),m6:()=>pP5(),m7:()=>pA1(3,3),m8:()=>pWall(4,'t'),m9:()=>pShoot('ext',0),m10:()=>pShoot('susp',0),m11:()=>pShoot('cr',0),m12:()=>pGK('high'),m13:()=>pGK('two'),m14:()=>pMir(2,1),m15:()=>pA1(3,3),m16:()=>pA1(2,1),m17:()=>pA1(2,2),m18:()=>pA1(4,4),m19:()=>pPris(),m20:()=>pJ2(4),m21:()=>pC1(8),
+p0:()=>pJ2(4),p1:()=>pMir(3,0),p2:()=>pSlal(5,'pass'),p3:()=>pTagP(8,2),p4:()=>pSig(8,'lrlrfbfb',1),p5:()=>pP3(6),p6:()=>pPair(3,100,''),p7:()=>pP3(8),p8:()=>pPair(2,110,''),p9:()=>pPair(2,130,'f'),p10:()=>pP5(),p11:()=>pP4(2,1),p12:()=>pL3(),p13:()=>pWall(4,'t'),p14:()=>pShoot('c9',0),p15:()=>pShoot('cl',0),p16:()=>pShoot('mix',0),p17:()=>pGK('pass'),p18:()=>pShoot('pen',0),p19:()=>pShoot('f1',1),p20:()=>pShoot('cr',1),p21:()=>pShoot('susp',0),p22:()=>pGK('cloth'),p23:()=>pGK('ladder'),p24:()=>pGK('pass'),p25:()=>pGK('low'),p26:()=>pGK('three'),p27:()=>pGK('wing'),p28:()=>pW1(8),p29:()=>pMir(3,0),p30:()=>pMir(2,1),p31:()=>pA1(3,3),p32:()=>pA1(1,2),p33:()=>pA1(5,4),p34:()=>pA1(3,1),p35:()=>pA1(2,1),p36:()=>pA1(3,3),p37:()=>pA1(4,3),p38:()=>pA1(3,2),p39:()=>pA1(4,3),p40:()=>pP4(5,3),p41:()=>pCorn(),p42:()=>pTagP(8,1),p43:()=>pP1(),p44:()=>pA1(5,4),p45:()=>pC1(10),p46:()=>pP3(6),p47:()=>pC1(10),
+q0:()=>pP1(),q1:()=>pPair(3,140,'s'),q2:()=>pSig(6,'frbl',0),q3:()=>pMir(3,0),q4:()=>pP5(),q5:()=>pSlal(4,'pass'),q6:()=>pSlal(3,'shot'),q7:()=>pSlal(4,'shot'),q8:()=>pBox(),q9:()=>pL3(),q10:()=>pShoot('tgt',0),q11:()=>pWall(5,'n'),q12:()=>pPair(2,140,'w'),q13:()=>pSig(10,'bflrbflr',0),q14:()=>pSig(10,'fjfjbjbj',0),q15:()=>pSlal(5,'shot'),q16:()=>pSlal(4,'none'),q17:()=>pSig(6,'jjjjjjjj',1),q18:()=>pSig(8,'jjjjjjjj',1),q19:()=>pSlal(3,'shot'),q20:()=>pSig(10,'jjffjjbb',0),q21:()=>pW1(6),q22:()=>pShoot('trio',0),q23:()=>pPair(2,120,'s'),q24:()=>pGK('side'),q25:()=>pCorn(),q26:()=>pA1(3,2),q27:()=>pJ2(4),q28:()=>pP4(4,3),q29:()=>pC1(10)};
+var _sf2=simFor;simFor=function(e){return SPEC[e.id]?SPEC[e.id]():_sf2(e)};
+
+var CT={c:'Calentamiento',p:'Pase y recepci\u00f3n',l:'Lanzamiento',g:'Porter\u00eda',d:'Defensa',a:'Ataque',j:'Juegos y relevos',v:'Vuelta a la calma'},AG={b:'Benjam\u00edn',a:'Alev\u00edn',x:'Ambas'},LV6={f:'F\u00e1cil',m:'Medio',d:'Dif\u00edcil'};
+var SP={P5:pP5,P1:pP1,L3:pL3,D1:pD1,Cp:pCap,Ps:pPris,Cn:pCorn,Bx:pBox,Fr:pFour,Sh:pShoot,A1:pA1,Pr:pPair,P4:pP4,P3:pP3,Mi:pMir,Sg:pSig,Sl:pSlal,Wl:pWall,Gk:pGK,J2:pJ2,C1:pC1,W1:pW1,Tg:pTagP};
+function specOf(c){var a=c.split(':'),f=SP[a[0]],r=a.slice(1).map(function(x){return /^-?\d+$/.test(x)?+x:x});return function(){return f.apply(null,r)}}
+var R6=[
+["Bote en zigzag con cambio de mano","c","b",8,"8-14","Balones, conos","Botar entre conos cambiando de mano en cada uno, sin mirar el bal\u00f3n; al final, pase al compa\u00f1ero de la fila.","f","Sl:5:none"],
+["Pase en carrera por parejas ida y vuelta","c","x",8,"8-16","Balones","Parejas recorren la pista pas\u00e1ndose el bal\u00f3n sin botar; a la vuelta suben el ritmo y mantienen la distancia.","m","Pr:3:130:w"],
+["Pilla-pilla de los tres pasos","c","b",8,"8-14","Un bal\u00f3n","El pillador lleva el bal\u00f3n y solo puede dar tres pasos; al tocar a alguien con el bal\u00f3n, cambian de papel.","f","Tg:8:1"],
+["Saltos con bal\u00f3n y recepci\u00f3n en el aire","c","b",6,"8-14","Balones","Lanzar el bal\u00f3n hacia arriba, saltar y atraparlo antes de que bote; alternar una mano y dos manos.","m","Sg:8:jjjjjjjj:1"],
+["Serpiente de pases","c","x",8,"8-16","Balones","Una fila en serpiente: el primero pasa al segundo y corre al final; as\u00ed hasta recorrer media pista.","m","P1"],
+["Esquinas con lanzamiento","c","a",10,"8-12","Balones, conos, porter\u00eda","Botar hasta el centro, pasar al de la esquina siguiente y lanzar a porter\u00eda desde el pasillo; rotar puestos.","m","Sl:4:shot"],
+["Relevos de bote y vuelta","c","b",8,"8-16","Balones, conos","Dos equipos botan hasta el cono, lo rodean y vuelven entregando el bal\u00f3n al siguiente.","f","J2:4"],
+["Movilidad del brazo lanzador","c","x",6,"6-14","Balones","En parejas espalda con espalda: c\u00edrculos de brazo, giro de tronco y bal\u00f3n alrededor de la cintura.","f","C1:6"],
+["Persecuci\u00f3n en parejas con pase","c","a",8,"8-14","Balones","Uno corre con el bal\u00f3n y el otro le persigue; el que huye debe pasar antes de ser tocado.","m","Pr:2:120:w"],
+["C\u00edrculo de calentamiento con dos balones","c","a",8,"8-12","2 balones","En c\u00edrculo, dos balones giran en sentidos contrarios; avisar al compa\u00f1ero antes de pasar.","m","P3:8"],
+["Pase de pecho en filas enfrentadas","p","b",10,"8-14","Balones","Dos filas a 4 m: pase de pecho a dos manos y carrera a la fila contraria; pulgares hacia abajo.","f","P1"],
+["Pase de hombro en parejas","p","a",10,"6-12","Balones","Pase de hombro con el brazo en alto, como un lanzamiento, a 6 m y despu\u00e9s a 8 m con un paso previo.","m","Pr:3:150:"],
+["Pase picado con rebote a mitad de camino","p","b",8,"6-12","Balones","El bal\u00f3n bota en el suelo a medio camino para que el compa\u00f1ero lo reciba a la altura del pecho.","f","Pr:3:110:"],
+["Bote, parada y pase","p","a",10,"6-10","Balones","Bote, parada en dos tiempos y pase al compa\u00f1ero; recordar la regla de los tres pasos.","m","Pr:2:130:w"],
+["Cuadrado con dos balones","p","a",10,"4-8","2 balones, conos","Cuatro jugadores pasan dos balones en sentido contrario sin chocar; mirar antes de pasar.","d","P3:4"],
+["Tri\u00e1ngulo con carrera al puesto","p","a",10,"6-12","Balones","Tres jugadores en tri\u00e1ngulo: pasan y corren al puesto del receptor manteniendo la forma.","m","P5"],
+["Pase con desmarque en carrera","p","a",10,"6-12","Balones","El pasador espera y el receptor se desmarca con un cambio de ritmo para recibir libre en carrera.","m","Pr:2:140:w"],
+["Pase contra la pared y recogida","p","b",8,"6-12","Balones, pared","Pasar contra la pared y recoger en carrera; contar los pases seguidos en 20 segundos.","f","Wl:4:p"],
+["Estrella de pases","p","x",10,"6-10","1-2 balones","Seis jugadores en estrella pasan al de enfrente y corren a su puesto; a\u00f1adir un segundo bal\u00f3n.","m","P3:6"],
+["Pase con finta de mirada","p","a",10,"6-12","Balones","Mirar a un lado y pasar al contrario para despistar al defensor imaginario; alternar manos.","m","Pr:2:130:f"],
+["Rondo 5 contra 2","p","a",12,"7-10","Bal\u00f3n, petos","Cinco jugadores mantienen el bal\u00f3n frente a dos defensores; m\u00e1ximo tres pasos con el bal\u00f3n.","d","P4:5:2"],
+["Rondo 3 contra 1 con pase picado","p","b",10,"4-6","Bal\u00f3n, conos","Tres atacantes pasan solo de forma picada frente a un defensor; quien pierde el bal\u00f3n cambia.","f","P4:3:1"],
+["Pase avanzando 2 contra 1 pasivo","p","b",10,"6-12","Bal\u00f3n","Dos atacantes pasan avanzando frente a un defensor pasivo hasta llegar a la l\u00ednea de 9 m.","f","A1:2:1"],
+["Pase a la mano libre del compa\u00f1ero","p","a",8,"6-12","Balones","Pasar siempre a la mano contraria al defensor imaginario, cambiando de lado tras cada pase.","m","Pr:3:120:s"],
+["Recepci\u00f3n de balones altos","p","b",8,"6-12","Balones","El pasador lanza altos y el receptor salta para cogerlos con las dos manos en el punto m\u00e1s alto.","m","Pr:2:100:"],
+["Lanzamiento en apoyo desde 9 metros","l","a",12,"8-12","Balones, porter\u00eda","Recibir, tres pasos y lanzar con apoyo de la pierna contraria al brazo; apuntar a las esquinas.","m","Sh:c9:0"],
+["Lanzamiento en salto desde el pasillo central","l","a",12,"6-10","Balones, porter\u00eda","Un paso, salto y lanzamiento en suspensi\u00f3n sin pisar el \u00e1rea; ca\u00edda sobre los dos pies.","d","Sh:susp:0"],
+["Lanzamiento tras bote y finta","l","a",12,"6-10","Balones, porter\u00eda, petos","Bote hacia un defensor, finta de cuerpo y lanzamiento al lado contrario del portero.","d","Sh:f1:1"],
+["Lanzamiento de extremo al segundo palo","l","a",12,"6-10","Balones, porter\u00eda","El extremo recibe junto a la l\u00ednea, salta hacia dentro y lanza al segundo palo cerrando el \u00e1ngulo.","m","Sh:ext:0"],
+["Lanzamiento tras pase del pivote","l","a",12,"8-12","Balones, porter\u00eda","El pivote sirve un pase corto y el lateral que corta lanza a la primera, antes de pisar el \u00e1rea.","d","Sh:cr:0"],
+["Tiro a los cuatro rincones","l","b",10,"6-12","Balones, porter\u00eda","Cada jugador lanza buscando alto izquierda, alto derecha, bajo izquierda y bajo derecha, en ese orden.","f","Sh:mix:0"],
+["Lanzar con bal\u00f3n blando a dianas colgadas","l","b",8,"6-12","Balones blandos, aros","Colgar aros en la porter\u00eda y lanzar desde 5 m intentando atravesarlos; cada acierto vale un punto.","f","Wl:4:t"],
+["Lanzamiento de rodillas para sentir el gesto","l","b",8,"6-12","Balones, porter\u00eda","De rodillas se trabaja la rotaci\u00f3n del tronco y la salida del bal\u00f3n por encima de la oreja.","f","Sh:sit:0"],
+["Lanzamiento en parejas con pase corto","l","b",10,"6-12","Balones, porter\u00eda","Dos jugadores avanzan pas\u00e1ndose el bal\u00f3n; el que lo tiene en la l\u00ednea de 9 m lanza.","m","Sh:trio:0"],
+["Lanzamiento en carrera por el centro","l","a",10,"8-12","Balones, porter\u00eda","Carrera con bote por el centro de la pista, tres pasos y lanzamiento a porter\u00eda sin pisar el \u00e1rea.","m","L3"],
+["Lanzamiento en salto en carrera desde 6 metros","l","a",12,"6-10","Balones, porter\u00eda, petos","Salto desde la l\u00ednea de 9 m con un defensor pasivo delante; el lanzamiento debe soltarse antes de caer.","d","Sh:susp:1"],
+["Lanzamiento de 7 metros con portero","l","a",10,"6-10","Balones, porter\u00eda","Cada jugador lanza tres penaltis, uno a cada lado y uno al centro; el portero apunta los resultados.","m","Sh:pen:0"],
+["Lanzamiento tras pase y desmarque","l","a",12,"8-12","Balones, porter\u00eda","Pasar, desmarcarse por el hueco y recibir en carrera para lanzar con tres pasos.","m","Sh:cl:0"],
+["Lanzamiento con la mano no h\u00e1bil","l","b",10,"6-12","Balones blandos, porter\u00eda","Lanzar a media distancia con la mano menos h\u00e1bil; premiar el gesto, no solo el gol.","m","Sh:cl:0"],
+["Lanzamiento a distancia creciente","l","x",10,"8-14","Balones, porter\u00eda, conos","Conos a 4, 6 y 8 m: cada acierto permite pasar al cono siguiente; si falla, se repite.","f","Sh:mix:0"],
+["Precisi\u00f3n a aros dentro de la porter\u00eda","l","x",10,"6-10","Balones, aros, porter\u00eda","Cuatro aros en las esquinas de la porter\u00eda valen puntos diferentes; el equipo acumula los suyos.","m","Sh:tgt:0"],
+["Lanzamiento tras slalom","l","a",12,"8-12","Balones, conos, porter\u00eda","Bote en zigzag entre cinco conos, tres pasos y lanzamiento a porter\u00eda.","m","Sl:5:shot"],
+["Lanzamiento con bloqueo de brazos del defensor","l","a",12,"6-10","Balones, porter\u00eda, petos","El defensor solo levanta los brazos; el lanzador busca otro \u00e1ngulo con la cadera o la finta.","m","Sh:f1:1"],
+["Portero: base y desplazamiento entre conos","g","b",8,"4-8","Conos, balones","El portero se mueve lateralmente entre dos conos con apoyos cortos, sin cruzar los pies.","f","Gk:base"],
+["Portero: paradas a balones rasantes","g","b",10,"4-8","Balones blandos, porter\u00eda","Lanzamientos suaves al suelo; el portero cierra las piernas y baja las manos.","f","Gk:low"],
+["Portero: paradas a la altura del pecho","g","b",10,"4-8","Balones blandos, porter\u00eda","Lanzamientos a la altura del pecho; el portero apunta las manos y absorbe el golpe.","f","Gk:high"],
+["Portero: apertura de piernas en tiros bajos","g","a",10,"4-8","Balones, porter\u00eda","Lanzamientos bajos y rasos; el portero abre una pierna y se tira lateralmente para cerrar.","m","Gk:low"],
+["Portero: lanzamientos desde 9 metros","g","a",12,"4-8","Balones, porter\u00eda","Tres lanzadores alternos desde 9 m; el portero se recoloca en el centro entre cada tiro.","m","Gk:refl"],
+["Portero: dos lanzadores alternos","g","a",10,"4-8","Balones, porter\u00eda","Dos lanzadores disparan a esquinas distintas con pocos segundos de diferencia.","d","Gk:two"],
+["Portero: tiros de extremo al primer palo","g","a",10,"4-8","Balones, porter\u00eda","Lanzamientos de extremo con \u00e1ngulo cerrado; el portero ocupa el primer palo y estira la pierna.","d","Gk:wing"],
+["Portero: salida en 1 contra 1","g","a",12,"4-8","Balones, porter\u00eda","El portero sale al encuentro del atacante, reduce el \u00e1ngulo y espera el lanzamiento.","d","Gk:out"],
+["Portero: pase r\u00e1pido al contraataque","g","a",10,"4-8","Balones, porter\u00eda","Tras la parada, pasar r\u00e1pido a un compa\u00f1ero que sale corriendo por la banda.","m","Gk:pass"],
+["Portero: escalera y parada","g","b",8,"4-8","Aros, balones","Apoyos r\u00e1pidos dentro de aros en el suelo y salida a atrapar un bal\u00f3n lanzado desde el lado.","f","Gk:ladder"],
+["Portero: reacci\u00f3n con pelotas de tenis","g","a",10,"4-8","Pelotas de tenis, porter\u00eda","Tres lanzadores con pelotas peque\u00f1as; el portero mejora la reacci\u00f3n visual.","m","Gk:three"],
+["Portero: salto lateral","g","a",10,"4-8","Balones blandos, porter\u00eda","Tiros a las esquinas; el portero se impulsa con la pierna cercana al poste y cae sobre el costado.","m","Gk:side"],
+["Defensa 1 contra 1 en un pasillo","d","a",10,"6-10","Conos, balones","El atacante bota por un pasillo de 3 m y el defensor lo frena con desplazamientos laterales.","m","Mi:2:1"],
+["Posici\u00f3n defensiva y desplazamiento lateral","d","b",8,"6-12","Conos","Piernas flexionadas, brazos abiertos y pasos laterales sin cruzar los pies entre dos conos.","f","Mi:3:0"],
+["Defensa en espejo con cambio de direcci\u00f3n","d","b",8,"6-12","Conos","El atacante cambia de direcci\u00f3n a la voz y el defensor copia su desplazamiento.","f","Mi:2:0"],
+["Defensa 2 contra 2 con ayuda","d","a",12,"8-12","Balones, petos","Dos defensores se comunican: uno sale al balón y el otro cubre el espacio y la l\u00ednea de pase.","m","A1:2:2"],
+["Defensa 3 contra 3 en l\u00ednea","d","a",12,"6-12","Balones, petos, porter\u00eda","Tres defensores en l\u00ednea se mueven juntos seg\u00fan el bal\u00f3n; subir al que recibe.","m","A1:3:3"],
+["Defensa al hombre por parejas","d","b",10,"8-12","Petos, bal\u00f3n","Cada defensor sigue a su atacante sin dejarle recibir; cambiar de pareja cada minuto.","f","Mi:4:0"],
+["Defensa zona 6:0 b\u00e1sica","d","a",15,"10-12","Balones, petos, porter\u00eda","Cuatro defensores en l\u00ednea cerca del \u00e1rea desplaz\u00e1ndose seg\u00fan el bal\u00f3n, ayudando al compa\u00f1ero.","d","A1:5:4"],
+["Defensa con brazos activos","d","b",8,"6-12","Balones, pared","Brazos abiertos y activos para tapar la l\u00ednea de pase y el lanzamiento, sin tocar al rival.","f","Mi:3:1"],
+["Salida del defensor al lanzador","d","a",10,"6-10","Balones, porter\u00eda","El defensor sale con dos pasos al lanzador de 9 m y levanta los brazos para bloquear.","m","D1"],
+["Robo del pase interior","d","a",10,"6-10","Balones, petos","Dos atacantes pasan y un defensor intenta interceptar el pase; al robar, sale en contraataque.","m","A1:2:1"],
+["Defensa 1 contra 1 con balón al extremo","d","a",10,"6-10","Balones, conos","El atacante bota hacia la banda y el defensor cierra el pasillo hacia el centro.","m","Mi:2:1"],
+["Bloqueo del lanzamiento con brazos arriba","d","b",10,"6-10","Balones, porter\u00eda","El defensor salta con los brazos arriba delante del lanzador sin invadir el \u00e1rea.","m","Sh:f1:1"],
+["Defensa en tri\u00e1ngulo","d","a",12,"6-12","Balones, petos","Tres defensores forman un tri\u00e1ngulo que se desplaza hacia el lado del balón para cerrar espacios.","m","A1:3:2"],
+["Repliegue r\u00e1pido tras p\u00e9rdida","d","a",12,"8-12","Balones, porter\u00eda","Al perder el bal\u00f3n, todos corren a su campo y ocupan la zona de defensa antes del lanzamiento.","m","L3"],
+["Defensa 4 contra 4 con comunicaci\u00f3n","d","a",15,"8-12","Balones, petos, porter\u00eda","Cuatro defensores se hablan: nombran al jugador con bal\u00f3n y piden ayuda.","d","A1:4:4"],
+["Persecuci\u00f3n defensiva","d","b",8,"8-14","Petos","Cada jugador persigue a otro cambiando de direcci\u00f3n, imitando los desplazamientos de un defensor.","f","W1:6"],
+["Ataque 2 contra 2 con cruce","a","a",12,"6-10","Balones, porter\u00eda, petos","Dos atacantes se cruzan para confundir a los defensores y el que sale libre recibe y lanza.","m","A1:2:2"],
+["Ataque 3 contra 2 con pase al extremo","a","a",12,"8-12","Balones, porter\u00eda, petos","Tres atacantes buscan superioridad y finalizan con un pase al extremo desmarcado.","m","A1:3:2"],
+["Contraataque 1 contra portero","a","a",10,"4-8","Balones, porter\u00eda","El atacante recibe pase largo y lanza al portero decidiendo el lado seg\u00fan su colocaci\u00f3n.","m","L3"],
+["Ataque con pivote y lateral","a","a",15,"8-12","Balones, porter\u00eda, petos","El pivote bloquea a un defensor y el lateral aprovecha el espacio; se alternan los roles.","d","A1:4:3"],
+["Ataque 4 contra 4 en media pista","a","a",15,"8-12","Balones, porter\u00eda, petos","Cuatro atacantes mueven el bal\u00f3n hasta encontrar hueco; m\u00e1ximo seis pases.","d","A1:4:4"],
+["Ataque con continuidad","a","a",12,"6-12","Balones, porter\u00eda, petos","Tras lanzar, el atacante vuelve a defender y el siguiente equipo ya est\u00e1 atacando.","m","A1:3:3"],
+["Dos contra uno con extremo","a","b",10,"6-12","Balones, porter\u00eda","Un jugador por banda ataca ante un solo defensor: pase al extremo y lanzamiento.","f","A1:2:1"],
+["Fijar al defensor y pasar","a","a",12,"6-10","Balones, porter\u00eda, petos","El atacante atrae al defensor y pasa al compa\u00f1ero libre; se premia la decisi\u00f3n correcta.","m","A1:3:2"],
+["Ataque 3 contra 3 con comod\u00edn","a","a",15,"7-10","Balones, porter\u00eda, petos","Tres contra tres con un comod\u00edn que siempre juega con el equipo con bal\u00f3n.","m","A1:3:3"],
+["Penetraci\u00f3n y pase de apoyo","a","a",10,"6-10","Balones, porter\u00eda, petos","El atacante penetra, atrae al defensor y descarga al compa\u00f1ero para que lance.","m","A1:2:1"],
+["Ataque r\u00e1pido tras recuperaci\u00f3n","a","a",12,"8-12","Balones, porter\u00eda","Tras robar el bal\u00f3n, salida r\u00e1pida con dos pases y lanzamiento.","m","L3"],
+["Ataque 5 contra 4","a","a",15,"9-12","Balones, porter\u00eda, petos","Cinco atacantes contra cuatro defensores: pasar r\u00e1pido hasta encontrar al jugador libre.","d","A1:5:4"],
+["Superioridad 3 contra 1","a","b",10,"4-8","Balones, porter\u00eda","Tres atacantes contra un defensor: pase r\u00e1pido hasta que el libre lanza.","f","A1:3:1"],
+["Dos pases y lanzamiento","a","b",10,"6-12","Balones, porter\u00eda","Obligatorio dar dos pases antes de lanzar a porter\u00eda.","f","A1:3:1"],
+["Salida de contraataque desde el portero","a","a",10,"6-10","Balones, porter\u00eda","El portero saca r\u00e1pido a un compa\u00f1ero que sale por la banda y finaliza con otro.","m","Gk:pass"],
+["Ataque posicional con tres puestos","a","a",12,"6-10","Balones, porter\u00eda, petos","Lateral, central y extremo se mueven en posiciones fijas y rotan despu\u00e9s de cada jugada.","m","A1:3:2"],
+["Bal\u00f3n torre con aros","j","b",10,"8-14","Bal\u00f3n, aros","Un jugador de pie en un aro es la \u201ctorre\u201d; su equipo debe pasarle el bal\u00f3n sin que se lo quiten.","f","Cp"],
+["Dos contra dos en porter\u00edas peque\u00f1as","j","b",12,"8-12","Balones, conos","Cuatro porter\u00edas peque\u00f1as de conos: se puede marcar en cualquiera de las dos del rival.","m","Fr"],
+["Bal\u00f3n prisionero con bal\u00f3n de balonmano","j","b",10,"10-16","Un bal\u00f3n blando","Se lanza el bal\u00f3n al rival por debajo de la cintura; el tocado va a la zona de prisioneros.","f","Ps"],
+["Las tres porter\u00edas","j","b",12,"8-12","Balones, conos, petos","Dos equipos atacan tres porter\u00edas peque\u00f1as; se gana con m\u00e1s goles en total.","m","Fr"],
+["Mini-balonmano 4 contra 4","j","a",15,"8-10","Balones, porter\u00edas, petos","Partido de cuatro contra cuatro con las reglas b\u00e1sicas: tres pasos, tres segundos y \u00e1rea.","m","A1:4:4"],
+["Partido 3 contra 3 sin portero","j","b",12,"6-8","Bal\u00f3n, porter\u00edas peque\u00f1as, petos","Tres contra tres en un campo reducido; cada gol vale un punto y se rota cada tres minutos.","f","A1:3:3"],
+["Partido de pases consecutivos","j","x",10,"7-10","Bal\u00f3n, petos","Cada equipo suma un punto al completar cinco pases seguidos sin que el rival toque el bal\u00f3n.","m","P4:4:3"],
+["Carrera de relevos con lanzamiento","j","x",12,"8-16","Balones, conos, porter\u00eda","Cada jugador bota hasta la l\u00ednea de 9 m, lanza a porter\u00eda y vuelve entregando el bal\u00f3n.","m","J2:4"],
+["Relevos con pase y recepci\u00f3n","j","b",10,"10-16","Balones, conos","Parejas hacen relevos pas\u00e1ndose el bal\u00f3n en carrera hasta el cono y de vuelta.","m","J2:5"],
+["Pelota al capit\u00e1n doble","j","b",10,"8-14","Balones, aros","Dos capitanes, uno por equipo; gana el equipo que complete antes cinco pases al suyo.","m","Cp"],
+["Los conos m\u00e1gicos","j","b",8,"8-16","Conos, balones","A la se\u00f1al, cada jugador corre a otro cono y bota alrededor; el pillador intenta tocar.","f","Cn"],
+["Partido con pase obligatorio","j","a",15,"10-12","Balones, porter\u00edas, petos","Partido de cinco contra cinco donde todos deben tocar el bal\u00f3n antes de lanzar.","m","A1:5:4"],
+["El rey de la pista","j","b",10,"10-16","Un bal\u00f3n blando","Un equipo lanza para tocar al otro; los tocados salen y entran cuando alguien toca al rival.","f","Ps"],
+["Mini-liga de tiros","j","x",12,"8-14","Balones, porter\u00eda","Por equipos, cada jugador lanza tres balones; gana quien marque m\u00e1s goles en total.","f","Sh:mix:0"],
+["Estiramientos de miembro inferior","v","x",6,"Todo el grupo","Sin material","Estiramientos suaves de gemelos, cuádriceps y aductores, 15 segundos cada uno sin rebotes.","f","C1:10"],
+["Respiraci\u00f3n caminando por la pista","v","x",5,"Todo el grupo","Sin material","Caminar lento por la pista inspirando por la nariz y soltando el aire por la boca.","f","C1:8"],
+["Pases suaves en c\u00edrculo","v","x",6,"Todo el grupo","Un bal\u00f3n","En c\u00edrculo, pasar con suavidad a un compa\u00f1ero y decir algo positivo de la sesi\u00f3n.","f","C1:10"],
+["Charla final en c\u00edrculo","v","x",6,"Todo el grupo","Sin material","Sentados en c\u00edrculo, cada jugador cuenta qu\u00e9 ha aprendido; el entrenador cierra con un objetivo.","f","C1:8"],
+["Estiramiento del hombro lanzador","v","x",5,"Todo el grupo","Sin material","Estirar el hombro y el pecho con el brazo cruzado y apoyado en la pared, sin forzar.","f","C1:10"]
+];
+var SEED6=R6.map(function(a,i){var o=mk([a[0],CT[a[1]],AG[a[2]],a[3],a[4],a[5],a[6],LV6[a[7]]],'r'+i);SPEC['r'+i]=specOf(a[8]);return o});
+function ensureSeeds(){SEED.concat(SEED2,SEED3,SEED4,SEED5,SEED6).forEach(function(e){if(!S.ex.some(function(x){return x.id==e.id}))S.ex.push(e)});S.ex.forEach(function(e){if(!e.n)e.n=LV[e.id]||'Medio'})}
+ensureSeeds();
+
+var aPlan=null,aBusy=false;
+function aMsg(t){var p=document.createElement('p');p.className='mut';p.textContent=t;var o=$('#aOut');o.innerHTML='';o.appendChild(p)}
+$('#aGo').onclick=async function(){
+if(aBusy)return;aBusy=true;aPlan=null;aMsg('Preparando el entrenamiento…');
+try{
+var sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;
+if(!sample){aMsg('La función de IA no está disponible en esta vista. Ábrela desde tu cuenta de Claude para usarla.');aBusy=false;return}
+var team=$('#aTeam').value,dur=+$('#aDur').value;
+var lib=S.ex.filter(function(e){return match(e,team)}).map(function(e){return [e.id,e.t,e.c,e.d+'min',e.n,e.m].join(' | ')}).join('\n');
+var p='Eres un entrenador experto en balonmano de iniciación en España. Diseña UN entrenamiento completo.\n'+
+'Grupo: '+team+' ('+(team=='Benjamín'?'8-9':'10-11')+' años). Duración total: '+dur+' minutos. Objetivo: '+$('#aObj').value+'. Dificultad: '+$('#aLv').value+'. Jugadores: '+$('#aN').value+'. Material disponible: '+($('#aMat').value||'balones, conos, aros y petos')+'. '+($('#aX').value?'Nota del entrenador: '+$('#aX').value+'. ':'')+'\n'+
+'Estructura: calentamiento, parte principal (con progresión), juego o partido adaptado y vuelta a la calma. Los minutos de todas las partes deben sumar exactamente '+dur+'.\n'+
+'Usa preferentemente ejercicios de esta biblioteca (formato: id | título | categoría | duración | dificultad | material):\n'+lib+'\n'+
+'Puedes proponer como máximo 2 ejercicios nuevos (con id null) con una descripción breve y clara. Para los de la biblioteca, en descripcion explica solo cómo adaptarlos hoy.\n'+
+'Responde SOLO con JSON válido, sin texto adicional, con esta forma: {"titulo":"","objetivo":"","partes":[{"id":"id de la biblioteca o null","nombre":"","categoria":"una de: '+CATS.join(', ')+'","minutos":0,"descripcion":"","consejo":""}],"notas":""}';
+var r=await sample.json(p);
+var parts=(r&&r.partes||[]).slice(0,12).map(function(x){return{id:S.ex.some(function(e){return e.id==x.id})?x.id:null,name:String(x.nombre||''),cat:CATS.indexOf(x.categoria)>=0?x.categoria:'Ataque',min:Math.max(1,Math.min(40,+x.minutos||10)),desc:String(x.descripcion||''),tip:String(x.consejo||'')}}).filter(function(x){return x.name});
+if(!parts.length)throw{code:'empty'};
+aPlan={team:team,title:String(r.titulo||'Entrenamiento'),obj:String(r.objetivo||''),notes:String(r.notas||''),parts:parts};
+aDraw();
+}catch(e){
+aMsg(e&&e.code=='not_granted'?'Has rechazado el permiso para usar la IA. Puedes volver a intentarlo cuando quieras.':e&&e.code=='rate_limited'?'Demasiadas peticiones seguidas. Espera un momento y vuelve a probar.':'No he podido generar el entrenamiento. Inténtalo de nuevo.');
+}
+aBusy=false};
+function aDraw(){
+var P=aPlan,tot=P.parts.reduce(function(s,x){return s+x.min},0);
+var h='<div class="card"><h2 style="margin:0 0 4px;font-size:1.15rem">'+esc(P.title)+'</h2><div class="mut">'+esc(P.team)+' · '+tot+' min · '+esc(P.obj)+'</div>';
+P.parts.forEach(function(x,i){var e=x.id?S.ex.filter(function(y){return y.id==x.id})[0]:null;
+h+='<div class="it" style="align-items:flex-start"><div><b>'+(i+1)+'. '+esc(x.name)+'</b> <span class="tag">'+esc(x.cat)+'</span><span class="tag '+(e&&e.n?LVC[e.n]:'')+'">'+(e?'Tu biblioteca':'Nuevo')+'</span>'+
+(x.desc?'<div>'+esc(x.desc)+'</div>':'')+(e&&e.m?'<div class="mut">🎯 Material: '+esc(e.m)+'</div>':'')+(x.tip?'<div class="mut">💡 '+esc(x.tip)+'</div>':'')+'</div><b>'+x.min+' min</b></div>'});
+if(P.notes)h+='<p class="mut">'+esc(P.notes)+'</p>';
+h+='<div class="f2" style="margin-top:10px"><div><label>Guardar en el día</label><input id="aDate" type="date" value="'+key(new Date())+'"></div><div style="align-self:end"><button class="pri" id="aSave">Guardar en el calendario</button></div></div></div>';
+$('#aOut').innerHTML=h;
+$('#aSave').onclick=aSave}
+function aSave(){
+var k=$('#aDate').value;if(!k||!aPlan)return;
+var d=dayData(k);d.team=aPlan.team;
+aPlan.parts.forEach(function(x,i){var id=x.id;
+if(!id){id='a'+Date.now()+i;S.ex.push({id:id,t:x.name,c:x.cat,a:aPlan.team,d:x.min,j:'',m:'',x:x.desc,n:'Medio',src:'',img:''})}
+d.items.push(id)});
+d.note=(d.note?d.note+'\n':'')+aPlan.title+' — '+aPlan.obj+(aPlan.notes?'\n'+aPlan.notes:'');
+save();var q=k.split('-');selDay=k;cur=new Date(+q[0],+q[1]-1,1);drawList();tab(2);drawDay()}
+drawList();
+</script>
+</body>
+</html>
